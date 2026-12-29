@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LE SSERAFIM 五位成員完整介紹：金采源、宮脇咲良、許允眞、中村一葉、洪恩採個人檔案、詞曲創作紀錄、FIM'S CLUB 官方吉祥物與總覽表。">
+  <meta name="theme-color" content="#f8f4ee">
+  <title>成員介紹 | LE SSERAFIM · FEARNOT TAIWAN</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23181411'/%3E%3Ctext x='32' y='41' font-family='Impact,Arial Black,sans-serif' font-size='25' fill='%23ffffff' text-anchor='middle' letter-spacing='1'%3ELSF%3C/text%3E%3C/svg%3E">
+
+  <script>
+    try {
+      var _t = localStorage.getItem('lsf_site_theme');
+      if (_t === 'dark' || _t === 'white') document.documentElement.classList.add('theme-' + _t);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .members-roster-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .member-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .member-card.is-selected {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px var(--accent-primary), var(--shadow-hover);
+    }
+
+    .member-card-photo {
+      aspect-ratio: 3 / 4;
+      width: 100%;
+    }
+
+    .member-card:hover .member-card-photo img {
+      transform: scale(1.04);
+    }
+
+    .member-num-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 4;
+      background: rgba(18, 18, 22, 0.78);
+      color: #ffffff;
+      border-radius: 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+    }
+
+    /* 深度檔案區 */
+    .dossier-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .dossier-topbar {
+      background: var(--bg-surface);
+      padding: 0.8rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .dossier-photo-stage {
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      border-radius: var(--radius-sm);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 1.2rem 0;
+    }
+
+    .stat-cell {
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .stat-value {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .member-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 0.5rem;
+    }
+
+    .member-tag {
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 11px;
+    }
+
+    .credit-box {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      margin-top: 1.2rem;
+    }
+
+    .credit-chip-link {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .credit-chip-link:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    /* FIM'S CLUB */
+    .fims-club-flex {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .fims-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .fims-item:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .fims-photo-box {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+    }
+
+    .fims-item:hover .fims-photo-box img {
+      transform: scale(1.04);
+    }
+
+    /* 簡明總覽表 */
+    .editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .editorial-table th {
+      background: var(--bg-inverse);
+      color: var(--bg-page);
+      font-size: 0.82rem;
+      padding: 0.85rem 1rem;
+      white-space: nowrap;
+    }
+
+    .editorial-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+
+    .editorial-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+
+    .editorial-table tbody tr:hover,
+    .editorial-table tbody tr.is-active-row {
+      background: var(--bg-surface);
+    }
+
+    .ig-link {
+      color: var(--accent-primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .ig-link:hover {
+      text-decoration: underline;
+    }
+
+    /* FIM'S CLUB 靈魂夥伴小測驗 */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 1.75rem;
+      margin-top: 2.2rem;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--text-main);
+      padding: 0.78rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .quiz-opt-btn:hover {
+      border-color: var(--accent-primary);
+      background: var(--bg-surface);
+      transform: translateY(-2px);
+    }
+
+    .quiz-result-avatar {
+      width: 120px;
+      height: 150px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 767px) {
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1199px) {
+      .members-roster-grid,
+      .fims-club-flex {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .members-roster-grid,
+      .fims-club-flex {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-to-content">跳至成員介紹</a>
+
+  <!-- 簡約 5 頁導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-editorial sticky-top" aria-label="主導覽列">
+    <div class="container">
+      <a class="brand-masthead" href="index.html">
+        <span class="font-display fs-3">LE SSERAFIM</span>
+        <span class="brand-pill">FEARNOT</span>
+      </a>
+
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="展開選單">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="members.html">成員介紹</a></li>
+          <li class="nav-item"><a class="nav-link" href="fanchant.html">歌曲應援</a></li>
+          <li class="nav-item"><a class="nav-link" href="spots.html">台灣踩點</a></li>
+          <li class="nav-item"><a class="nav-link" href="worldcup.html">歌曲世界盃</a></li>
+        </ul>
+
+        <div class="theme-switcher mt-2 mt-lg-0" role="group" aria-label="切換網站色調">
+          <button type="button" class="theme-btn active" aria-pressed="true" onclick="setSiteTheme('warm', this)">暖陽</button>
+          <button type="button" class="theme-btn" aria-pressed="false" onclick="setSiteTheme('dark', this)">深夜</button>
+          <button type="button" class="theme-btn" aria-pressed="false" onclick="setSiteTheme('white', this)">純白</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 頁首 -->
+  <header class="page-header-band">
+    <div class="container">
+      <div class="font-mono-meta" style="color: var(--accent-primary);">MEMBERS · THE FIVE</div>
+      <h1 class="font-display display-4 mb-1">成員介紹</h1>
+      <p class="small mb-0" style="color: var(--text-muted);">
+        依官方應援喊名順序排列，點擊任一位成員即可查看完整檔案、詞曲創作紀錄與個人社群（也可用鍵盤 <span class="kbd-hint">←</span> <span class="kbd-hint">→</span> 切換）。
+      </p>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- 1. 五人卡片牆 -->
+    <section id="roster-section" class="container py-5">
+      <div class="members-roster-grid" id="membersRoster"></div>
+    </section>
+
+    <!-- 2. 成員詳細檔案 -->
+    <section class="container pb-5" id="dossierSection">
+      <div class="dossier-shell">
+        <div class="dossier-topbar">
+          <span class="font-mono-meta fw-bold" id="dossierCode">01 / 05 // LEADER</span>
+          <div class="d-flex align-items-center gap-2">
+            <button type="button" class="album-arrow-btn py-1 px-3" onclick="stepMember(-1)">◀ 上一位</button>
+            <button type="button" class="album-arrow-btn py-1 px-3" onclick="stepMember(1)">下一位 ▶</button>
+          </div>
+        </div>
+
+        <div class="p-4 p-lg-5" id="dossierBody">
+          <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-5">
+              <div class="dossier-photo-stage photo-slot frame-portrait" id="dossierPhotoSlot"></div>
+              <div class="d-flex justify-content-between align-items-center mt-2 small" style="color: var(--text-muted);">
+                <span id="dossierKoreanName"></span>
+                <a id="dossierIG" href="#" target="_blank" rel="noopener noreferrer" class="ig-link"></a>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                <div class="font-mono-meta fw-bold" id="dossierRole" style="color: var(--accent-primary);"></div>
+                <a id="dossierBiasLink" href="worldcup.html#supportFormSection" class="album-arrow-btn py-1 px-2" style="font-size:0.75rem;">到應援牆留言挺她 ↗</a>
+              </div>
+
+              <h2 class="font-display display-4 mb-0" id="dossierEngName"></h2>
+              <div class="font-serif-italic fs-3 mb-3" id="dossierChName" style="color: var(--accent-secondary);"></div>
+              <p class="mb-3" id="dossierBio"></p>
+
+              <div class="stat-grid">
+                <div class="stat-cell">
+                  <span class="stat-label">生日與星座</span>
+                  <span class="stat-value" id="statBirthday"></span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-label">國籍與成長背景</span>
+                  <span class="stat-value" id="statNation"></span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-label">身高（公開參考）</span>
+                  <span class="stat-value" id="statHeight"></span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-label">FIM'S CLUB 官方角色</span>
+                  <span class="stat-value" id="statFimsClub"></span>
+                </div>
+              </div>
+
+              <div class="member-tag-list" id="dossierTags"></div>
+
+              <div class="credit-box">
+                <div class="font-mono-meta fw-bold mb-1" style="color: var(--accent-primary);">演藝經歷與詞曲創作紀錄</div>
+                <p class="small mb-2" id="dossierCredits"></p>
+                <div class="d-flex flex-wrap gap-2 align-items-center" id="dossierCreditLinks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FIM'S CLUB 官方角色 -->
+    <section id="fims-section" class="archive-band py-5">
+      <div class="container">
+        <div class="mb-4">
+          <div class="font-mono-meta" style="color: var(--accent-primary);">OFFICIAL CHARACTERS · 2024.10 推出</div>
+          <h2 class="font-display display-5 mb-1">FIM'S CLUB 官方吉祥物</h2>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            誕生於團綜《LENIVERSE》，由五位成員親自構想繪製的官方角色（HONGPPIPPI 為官方設定之 FIM'S CLUB 隊長），點擊可切換上方對應成員。
+          </p>
+        </div>
+
+        <div class="fims-club-flex" id="fimsClubRow"></div>
+
+        <!-- 互動小測驗：測測你的 FIM'S CLUB 靈魂夥伴 -->
+        <div class="quiz-card" id="fimsQuizCard">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <div>
+              <span class="font-mono-meta fw-bold" style="color: var(--accent-primary);">INTERACTIVE QUIZ</span>
+              <h3 class="h5 fw-bold mb-0">✨ 測測你的 FIM'S CLUB 靈魂夥伴（5 題小測驗）</h3>
+            </div>
+            <span class="small fw-bold" id="quizStepBadge" style="color: var(--text-muted);">準備開始</span>
+          </div>
+          <div id="quizBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 五人基本資料一覽表 -->
+    <section id="member-table-section" class="container py-5">
+      <div class="mb-4">
+        <div class="font-mono-meta" style="color: var(--accent-primary);">QUICK OVERVIEW</div>
+        <h2 class="font-display display-5 mb-1">五位成員檔案一覽</h2>
+        <p class="small mb-0" style="color: var(--text-muted);">
+          LE SSERAFIM 官方除隊長外無固定定位；點擊任一橫列可跳至上方檢視詳細介紹。
+        </p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>應援序</th>
+              <th>姓名</th>
+              <th>出生日期</th>
+              <th>星座</th>
+              <th>國籍與背景</th>
+              <th>身高</th>
+              <th>FIM'S CLUB</th>
+              <th>個人 IG</th>
+            </tr>
+          </thead>
+          <tbody id="memberTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 簡約粉絲站頁尾 -->
+  <footer class="editorial-footer py-5 mt-4">
+    <div class="container">
+      <div class="row gy-4 align-items-start">
+        <div class="col-lg-4">
+          <div class="font-display fs-4">LE SSERAFIM · FEARNOT TAIWAN</div>
+          <p class="small mt-2 mb-0" style="color: var(--text-muted);">
+            非官方粉絲自製應援網站，所有藝人肖像與音樂著作權均歸 SOURCE MUSIC / HYBE 所有。
+          </p>
+        </div>
+        <div class="col-lg-4">
+          <div class="font-mono-meta fw-bold mb-2" style="color: var(--accent-primary);">站內導覽</div>
+          <ul class="footer-nav-links">
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="members.html">成員介紹</a></li>
+            <li><a href="fanchant.html">歌曲應援</a></li>
+            <li><a href="spots.html">台灣踩點</a></li>
+            <li><a href="worldcup.html">歌曲世界盃</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <div class="font-mono-meta fw-bold mb-2" style="color: var(--accent-primary);">LE SSERAFIM 官方頻道</div>
+          <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+            <a href="https://sourcemusic.com/ko/lesserafim/profile/" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">SOURCE MUSIC</a>
+            <a href="https://www.youtube.com/@LESSERAFIM_official" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">YOUTUBE</a>
+            <a href="https://www.instagram.com/le_sserafim/" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">INSTAGRAM</a>
+            <a href="https://x.com/le_sserafim" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">X</a>
+            <a href="https://weverse.io/lesserafim" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">WEVERSE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+
+  <script>
+    (function () {
+      const membersData = window.LSF_DATA.members;
+      const esc = window.lsfEscapeHtml;
+      let currentMemberIdx = 0;
+
+      function renderAllSections() {
+        const rosterEl = document.getElementById('membersRoster');
+        const fimsEl = document.getElementById('fimsClubRow');
+        const tbodyEl = document.getElementById('memberTableBody');
+
+        rosterEl.innerHTML = '';
+        fimsEl.innerHTML = '';
+        tbodyEl.innerHTML = '';
+
+        membersData.forEach(function (m, idx) {
+          const card = document.createElement('article');
+          card.className = 'member-card' + (idx === currentMemberIdx ? ' is-selected' : '');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.innerHTML = `
+            <span class="member-num-badge">${m.order}</span>
+            <div class="member-card-photo photo-slot frame-portrait">
+              <img src="${m.photo}" alt="${m.chName} ${m.engName}" decoding="async">
+            </div>
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <div class="small" style="color: var(--accent-primary); font-size:0.74rem; font-weight:700;">${m.krName} ${m.emoji}</div>
+              <h2 class="font-display fs-4 mb-0">${m.engName}</h2>
+              <div class="small fw-bold mb-1">${m.chName}</div>
+              <div class="font-mono-meta mt-auto" style="color: var(--text-muted); font-size:0.68rem;">${m.birthday}</div>
+            </div>
+          `;
+          card.addEventListener('click', function () { selectMember(idx, window.innerWidth < 992); });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectMember(idx, window.innerWidth < 992); }
+          });
+          rosterEl.appendChild(card);
+
+          const fimsCard = document.createElement('article');
+          fimsCard.className = 'fims-item';
+          fimsCard.setAttribute('role', 'button');
+          fimsCard.setAttribute('tabindex', '0');
+          fimsCard.innerHTML = `
+            <div class="fims-photo-box photo-slot">
+              <img src="${m.fimsPhoto}" alt="${m.fimsName}" loading="lazy" decoding="async">
+            </div>
+            <div class="p-3 d-flex flex-column flex-grow-1 text-center">
+              <div class="font-display fs-5">${m.fimsName.split(' ')[0]}</div>
+              <div class="small fw-bold mb-2" style="color: var(--accent-primary); font-size:0.78rem;">${m.chName}</div>
+              <p class="small mb-0 flex-grow-1" style="color: var(--text-muted); font-size:0.82rem;">${m.fimsDesc}</p>
+            </div>
+          `;
+          fimsCard.addEventListener('click', function () { selectMember(idx, true); });
+          fimsCard.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectMember(idx, true); }
+          });
+          fimsEl.appendChild(fimsCard);
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="font-mono-meta fw-bold">${m.order}</td>
+            <td class="fw-bold">${m.chName} <span class="small" style="color:var(--text-muted);">(${m.engName})</span></td>
+            <td class="font-mono-meta">${m.birthday}</td>
+            <td>${m.zodiac}</td>
+            <td>${m.nation}</td>
+            <td class="font-mono-meta">${m.height}</td>
+            <td class="fw-bold">${m.fimsName.split(' ')[0]}</td>
+            <td>
+              <a href="${m.igUrl}" target="_blank" rel="noopener noreferrer" class="ig-link" onclick="event.stopPropagation()">${m.ig}</a>
+            </td>
+          `;
+          tr.addEventListener('click', function () { selectMember(idx, true); });
+          tbodyEl.appendChild(tr);
+        });
+      }
+
+      function selectMember(idx, shouldScroll) {
+        currentMemberIdx = idx;
+        const m = membersData[idx];
+
+        document.querySelectorAll('#membersRoster .member-card').forEach((c, i) => c.classList.toggle('is-selected', i === idx));
+        document.querySelectorAll('#memberTableBody tr').forEach((tr, i) => tr.classList.toggle('is-active-row', i === idx));
+
+        const bodyEl = document.getElementById('dossierBody');
+        bodyEl.classList.remove('album-stage-fade');
+        void bodyEl.offsetWidth;
+        bodyEl.classList.add('album-stage-fade');
+
+        document.getElementById('dossierCode').textContent = `${m.order} / 05 // ${m.role.split(' / ')[0]}`;
+        document.getElementById('dossierRole').textContent = `${m.emoji} ${m.role}`;
+        document.getElementById('dossierEngName').textContent = m.engName;
+        document.getElementById('dossierChName').textContent = `${m.chName} · ${m.krName}`;
+        document.getElementById('dossierBio').textContent = m.bio;
+        document.getElementById('dossierKoreanName').textContent = `${m.krName} / ${m.chName}`;
+
+        const igEl = document.getElementById('dossierIG');
+        igEl.textContent = `Instagram ${m.ig}`;
+        igEl.href = m.igUrl;
+
+        document.getElementById('dossierBiasLink').href =
+          'worldcup.html?bias=' + encodeURIComponent(m.biasOption) + '#supportFormSection';
+
+        document.getElementById('statBirthday').textContent = `${m.birthday}（${m.zodiac}）`;
+        document.getElementById('statNation').textContent = m.nation;
+        document.getElementById('statHeight').textContent = m.height;
+        document.getElementById('statFimsClub').textContent = m.fimsName;
+        document.getElementById('dossierCredits').textContent = m.credits;
+
+        document.getElementById('dossierPhotoSlot').innerHTML =
+          `<img src="${m.photo}" alt="${m.chName} 個人照" decoding="async">`;
+
+        document.getElementById('dossierTags').innerHTML = m.tags
+          .map(tag => `<span class="member-tag">${esc(tag)}</span>`).join('');
+
+        document.getElementById('dossierCreditLinks').innerHTML =
+          '<span class="small" style="color:var(--text-muted); font-size:0.75rem;">參與專輯：</span>' +
+          m.featuredCredits.map(c =>
+            `<a href="index.html?album=${encodeURIComponent(c.albumKey)}#discography-section" class="credit-chip-link">♪ ${esc(c.label)} ↗</a>`
+          ).join('');
+
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('member', m.slug);
+          history.replaceState(null, '', url.toString());
+        } catch (e) {}
+
+        if (shouldScroll) {
+          document.getElementById('dossierSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      window.stepMember = function (delta) {
+        selectMember((currentMemberIdx + delta + membersData.length) % membersData.length, false);
+      };
+
+      document.addEventListener('keydown', function (e) {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if (e.key === 'ArrowLeft') window.stepMember(-1);
+        if (e.key === 'ArrowRight') window.stepMember(1);
+      });
+
+      const param = new URLSearchParams(window.location.search).get('member');
+      if (param) {
+        const idx = membersData.findIndex(m => m.slug === param.toLowerCase());
+        if (idx >= 0) currentMemberIdx = idx;
+      }
+
+      renderAllSections();
+      selectMember(currentMemberIdx, false);
+
+      // 5 題 FIM'S CLUB 靈魂夥伴小測驗
+      const quizQuestions = [
+        {
+          q: '休假日的午後，你最想做哪一件事放鬆？',
+          opts: [
+            { text: '逛潮店挑穿搭，順便來一份薄荷巧克力甜點', score: 'chaewon' },
+            { text: '窩在家打電動、追劇或專注做手作編織', score: 'sakura' },
+            { text: '邊聽音樂邊看書、寫筆記找創作靈感', score: 'yunjin' },
+            { text: '去散步伸展、運動流汗或跑質感咖啡廳', score: 'kazuha' },
+            { text: '約好朋友出門探店大笑、拍滿滿可愛合照', score: 'eunchae' }
+          ]
+        },
+        {
+          q: '以下哪一種 LE SSERAFIM 曲風最容易讓你單曲循環？',
+          opts: [
+            { text: '俐落抓耳、充滿氣勢的舞曲（FEARLESS / ANTIFRAGILE）', score: 'chaewon' },
+            { text: '溫柔治癒、帶點復古旋律的歌（Good Parts / SPAGHETTI）', score: 'sakura' },
+            { text: '歌詞深刻有靈魂的作品（Impurities / Ash / Sonder）', score: 'yunjin' },
+            { text: '優雅又極具舞台律動感（Swan Song / EASY）', score: 'kazuha' },
+            { text: '全場大合唱、派對感炸裂（Fire in the belly / BOOMPALA）', score: 'eunchae' }
+          ]
+        },
+        {
+          q: '在朋友聚會中，大家通常會覺得你是哪種角色？',
+          opts: [
+            { text: '關鍵時刻最可靠、帶頭做決定的小隊長', score: 'chaewon' },
+            { text: '冷靜觀察又很罩、總能給出精準建議的軍師', score: 'sakura' },
+            { text: '熱情真誠、最擅長鼓勵大家聊深層心事的人', score: 'yunjin' },
+            { text: '總是笑臉迎人、自帶正能量的治癒系夥伴', score: 'kazuha' },
+            { text: '一出場氣氛馬上變熱鬧的開心果與氣氛擔當', score: 'eunchae' }
+          ]
+        },
+        {
+          q: '來到台北安排一日追星小旅行，第一站你想去？',
+          opts: [
+            { text: '直衝寧夏夜市大吃在地小吃！', score: 'chaewon' },
+            { text: '去永康街鴉埠咖啡跟店貓悠閒喝下午茶', score: 'sakura' },
+            { text: '衝中山區 Tart Club 吃爆紅開心果蛋塔', score: 'yunjin' },
+            { text: '去九份老街看山海風景、吃芋圓拍畫報美照', score: 'kazuha' },
+            { text: '逛西門町生咖與唱片行，收穫滿滿應援物', score: 'eunchae' }
+          ]
+        },
+        {
+          q: '演唱會最讓你起雞皮疙瘩的瞬間是？',
+          opts: [
+            { text: '安可前那句喊爆全場的「成為我的夥伴吧！」', score: 'chaewon' },
+            { text: '成員看著觀眾席燈海、真摯道謝的感性時刻', score: 'sakura' },
+            { text: '全場大合唱副歌、爆發力高音劃破場館', score: 'yunjin' },
+            { text: '刀群舞與高難度肢體編舞俐落定格的瞬間', score: 'kazuha' },
+            { text: '最後繞場互動、笑著跟每位 FEARNOT 揮手道別', score: 'eunchae' }
+          ]
+        }
+      ];
+
+      const quizTrackRec = {
+        chaewon: { song: 'BLUE FLAME', albumKey: 'fearless', vibe: '外冷內萌、行動力滿點的潮人隊長魂！' },
+        sakura: { song: 'Good Parts', albumKey: 'antifragile', vibe: '專業自律又溫柔細膩的金手專注達人！' },
+        yunjin: { song: 'Ash', albumKey: 'hot', vibe: '充滿故事感與真摯熱情的靈魂創作者！' },
+        kazuha: { song: 'Swan Song', albumKey: 'easy', vibe: '散發陽光正能量又默默努力的優雅實踐家！' },
+        eunchae: { song: 'We got so much', albumKey: 'easy', vibe: '帶給周圍滿滿勇氣與歡笑的可愛氣氛擔當！' }
+      };
+
+      let quizStep = -1;
+      let quizScores = {};
+
+      function renderQuiz() {
+        const body = document.getElementById('quizBody');
+        const badge = document.getElementById('quizStepBadge');
+        if (!body) return;
+
+        if (quizStep === -1) {
+          badge.textContent = '共 5 題 · 約 30 秒';
+          body.innerHTML = `
+            <p class="small mb-3" style="color: var(--text-muted);">
+              回答 5 道日常與音樂小問題，看看 KIMACHI、SAKKUKKU、HEURIMONG、ZUHARONG、HONGPPIPPI 哪一位最適合陪你衝演唱會！
+            </p>
+            <button type="button" class="btn btn-editorial-solid btn-sm px-4 py-2" id="startQuizBtn">開始測驗 →</button>
+          `;
+          document.getElementById('startQuizBtn').addEventListener('click', function () {
+            quizStep = 0;
+            quizScores = { chaewon: 0, sakura: 0, yunjin: 0, kazuha: 0, eunchae: 0 };
+            renderQuiz();
+          });
+          return;
+        }
+
+        if (quizStep < quizQuestions.length) {
+          const item = quizQuestions[quizStep];
+          badge.textContent = `第 ${quizStep + 1} / ${quizQuestions.length} 題`;
+          body.innerHTML = `
+            <div class="fw-bold mb-2">${item.q}</div>
+            <div class="quiz-options-grid">
+              ${item.opts.map((o, idx) => `<button type="button" class="quiz-opt-btn" data-opt-idx="${idx}">${esc(o.text)}</button>`).join('')}
+            </div>
+          `;
+          body.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+              const picked = item.opts[Number(this.dataset.optIdx)];
+              quizScores[picked.score] = (quizScores[picked.score] || 0) + 1;
+              quizStep++;
+              renderQuiz();
+            });
+          });
+          return;
+        }
+
+        // 計算最高分成員
+        const bestSlug = Object.entries(quizScores).sort((a, b) => b[1] - a[1])[0][0];
+        const mIdx = membersData.findIndex(m => m.slug === bestSlug);
+        const m = membersData[mIdx >= 0 ? mIdx : 0];
+        const rec = quizTrackRec[m.slug];
+        badge.textContent = '測驗結果出爐！';
+
+        body.innerHTML = `
+          <div class="d-flex flex-column flex-md-row align-items-start gap-4 mt-2">
+            <div class="quiz-result-avatar photo-slot">
+              <img src="${m.fimsPhoto}" alt="${esc(m.fimsName)}">
+            </div>
+            <div class="flex-grow-1">
+              <div class="small fw-bold" style="color: var(--accent-primary);">你的靈魂夥伴是</div>
+              <h4 class="font-display fs-2 mb-1">${esc(m.fimsName)} × ${esc(m.chName)} ${m.emoji}</h4>
+              <p class="small mb-2 fw-bold">${esc(rec.vibe)}</p>
+              <p class="small mb-3" style="color: var(--text-muted);">${esc(m.fimsDesc)}</p>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-editorial-solid btn-sm px-3" id="quizViewMemberBtn">查看 ${esc(m.chName)} 檔案 ↑</button>
+                <a href="index.html?album=${encodeURIComponent(rec.albumKey)}#discography-section" class="album-arrow-btn">推薦聆聽：${esc(rec.song)} ↗</a>
+                <button type="button" class="album-arrow-btn" id="quizRetryBtn">↻ 再測一次</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('quizViewMemberBtn').addEventListener('click', function () {
+          selectMember(mIdx >= 0 ? mIdx : 0, true);
+        });
+        document.getElementById('quizRetryBtn').addEventListener('click', function () {
+          quizStep = 0;
+          quizScores = { chaewon: 0, sakura: 0, yunjin: 0, kazuha: 0, eunchae: 0 };
+          renderQuiz();
+        });
+      }
+
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="LE SSERAFIM 歌曲應援法練習室：收錄 25 首官方應援曲目教學影片、演唱會必嗨歌單切換、練唱進度打勾與個人筆記。">
+  <meta name="theme-color" content="#f8f4ee">
+  <title>歌曲應援 | LE SSERAFIM · FEARNOT TAIWAN</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23181411'/%3E%3Ctext x='32' y='41' font-family='Impact,Arial Black,sans-serif' font-size='25' fill='%23ffffff' text-anchor='middle' letter-spacing='1'%3ELSF%3C/text%3E%3C/svg%3E">
+
+  <script>
+    try {
+      var _t = localStorage.getItem('lsf_site_theme');
+      if (_t === 'dark' || _t === 'white') document.documentElement.classList.add('theme-' + _t);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    [v-cloak] { display: none; }
+
+    .readiness-bar-wrap {
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .progress-frame {
+      height: 10px;
+      border-radius: 5px;
+      background: var(--bg-surface);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-primary);
+      transition: width 0.35s ease;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .playlist-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .playlist-panel-head {
+      background: var(--bg-surface);
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .playlist-filters {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preset-tab-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .preset-tab-btn {
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .preset-tab-btn.active,
+    .preset-tab-btn:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .editorial-input,
+    .editorial-select {
+      width: 100%;
+      background: var(--bg-page);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.86rem;
+    }
+
+    .editorial-input:focus,
+    .editorial-select:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    .editorial-select option {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .playlist-scroll {
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .song-row {
+      padding: 0.75rem 0.95rem;
+      border-bottom: 1px solid var(--border-soft);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.16s ease;
+    }
+
+    .song-row:hover,
+    .song-row.is-active {
+      background: var(--bg-surface);
+    }
+
+    .song-row.is-active {
+      border-left: 4px solid var(--accent-primary);
+    }
+
+    .song-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sub-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sub-tag.tag-zh {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .player-stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 1.55rem;
+      position: sticky;
+      top: 82px;
+    }
+
+    .mini-cover-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .video-frame-16x9 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0d0d10;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+
+    .video-frame-16x9 iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .player-toolbar {
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .song-tip-banner {
+      margin-top: 0.9rem;
+      background: var(--bg-page);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.95rem;
+      font-size: 0.87rem;
+    }
+
+    .note-textarea {
+      width: 100%;
+      background: var(--bg-page);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .note-textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    @media (max-width: 991px) {
+      .studio-grid { grid-template-columns: 1fr; }
+      .player-stage { order: -1; position: static; padding: 1.25rem; }
+      .playlist-scroll { max-height: 390px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#fanchantApp" class="skip-to-content">跳至歌曲應援練習</a>
+
+  <!-- 簡約 5 頁導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-editorial sticky-top" aria-label="主導覽列">
+    <div class="container">
+      <a class="brand-masthead" href="index.html">
+        <span class="font-display fs-3">LE SSERAFIM</span>
+        <span class="brand-pill">FEARNOT</span>
+      </a>
+
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="展開選單">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="members.html">成員介紹</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="fanchant.html">歌曲應援</a></li>
+          <li class="nav-item"><a class="nav-link" href="spots.html">台灣踩點</a></li>
+          <li class="nav-item"><a class="nav-link" href="worldcup.html">歌曲世界盃</a></li>
+        </ul>
+
+        <div class="theme-switcher mt-2 mt-lg-0" role="group" aria-label="切換網站色調">
+          <button type="button" class="theme-btn active" aria-pressed="true" onclick="setSiteTheme('warm', this)">暖陽</button>
+          <button type="button" class="theme-btn" aria-pressed="false" onclick="setSiteTheme('dark', this)">深夜</button>
+          <button type="button" class="theme-btn" aria-pressed="false" onclick="setSiteTheme('white', this)">純白</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="fanchantApp" v-cloak>
+    <header class="page-header-band">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <div>
+            <div class="font-mono-meta" style="color: var(--accent-primary);">CONCERT CHEERING GUIDE</div>
+            <h1 class="font-display display-4 mb-1">歌曲應援練習室</h1>
+            <p class="small mb-0" style="color: var(--text-muted);">
+              收錄 25 首官方應援曲目練習影片，點選歌曲即可直接播放、勾選練唱進度並記錄個人筆記。
+            </p>
+          </div>
+
+          <div class="readiness-bar-wrap">
+            <div class="d-flex justify-content-between small fw-bold">
+              <span>練唱進度</span>
+              <span style="color: var(--accent-primary);">{{ masteredCount }} / {{ songs.length }} 首（{{ masteryPercent }}%）</span>
+            </div>
+            <div class="progress-frame">
+              <div class="progress-fill" :style="{ width: masteryPercent + '%' }"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="container py-5">
+      <div class="studio-grid">
+
+        <!-- 左側歌單 -->
+        <aside class="playlist-panel">
+          <div class="playlist-panel-head">
+            <span class="small fw-bold">應援歌單（{{ filteredSongs.length }} 首）</span>
+            <button
+              type="button"
+              class="btn btn-sm p-0 border-0 small"
+              style="color: var(--accent-primary); text-decoration: underline;"
+              v-if="masteredCount > 0"
+              @click="handleResetClick"
+            >
+              {{ confirmReset ? '再點確認重設' : '重設進度' }}
+            </button>
+          </div>
+
+          <div class="playlist-filters">
+            <div class="preset-tab-row" role="group" aria-label="快速歌單切換">
+              <button type="button" class="preset-tab-btn" :class="{ active: listPreset === 'all' }" @click="setPreset('all')">全部 (25)</button>
+              <button type="button" class="preset-tab-btn" :class="{ active: listPreset === 'concert' }" @click="setPreset('concert')">🔥 必嗨 ({{ concertIds.length }})</button>
+              <button type="button" class="preset-tab-btn" :class="{ active: listPreset === 'unpracticed' }" @click="setPreset('unpracticed')">未練熟</button>
+            </div>
+            <input
+              type="search"
+              class="editorial-input"
+              v-model.trim="searchKeyword"
+              placeholder="搜尋歌名或專輯（如 HOT、BOOMPALA）..."
+              aria-label="搜尋應援歌曲"
+            >
+            <select class="editorial-select" v-model="selectedAlbum" aria-label="依專輯篩選">
+              <option value="ALL">全部專輯（25 首）</option>
+              <option v-for="alb in uniqueAlbums" :key="alb" :value="alb">{{ alb }}</option>
+            </select>
+            <div class="d-flex justify-content-end align-items-center small">
+              <button
+                type="button"
+                class="btn btn-sm p-0 border-0 small fw-bold"
+                style="color: var(--accent-primary);"
+                @click="jumpNextUnpracticed"
+                v-if="masteredCount < songs.length"
+              >
+                隨機抽一首未練熟 ↻
+              </button>
+            </div>
+          </div>
+
+          <div class="playlist-scroll" v-if="filteredSongs.length > 0">
+            <div
+              v-for="song in filteredSongs"
+              :key="song.id"
+              class="song-row"
+              :class="{ 'is-active': selectedSongId === song.id }"
+              @click="selectSong(song.id)"
+            >
+              <input
+                type="checkbox"
+                :value="song.id"
+                v-model="masteredIds"
+                @click.stop
+                @change="saveState"
+                :aria-label="'標記 ' + song.title + ' 為已練熟'"
+              >
+              <div class="flex-grow-1 overflow-hidden">
+                <div class="fw-bold text-truncate" :style="masteredIds.includes(song.id) ? 'text-decoration: line-through; opacity: 0.58;' : ''">
+                  {{ song.title }}
+                </div>
+                <div class="small text-truncate" style="color: var(--text-muted); font-size:0.75rem;">
+                  {{ song.album }} · {{ song.year }}
+                </div>
+              </div>
+              <span class="sub-tag" :class="{ 'tag-zh': song.langType === '中文空耳' }">{{ song.langType }}</span>
+            </div>
+          </div>
+
+          <div v-else class="p-4 text-center">
+            <div class="small mb-2" style="color: var(--text-muted);">找不到符合條件的歌曲</div>
+            <button type="button" class="album-arrow-btn" @click="clearFilters">清除篩選</button>
+          </div>
+        </aside>
+
+        <!-- 右側播放練習區 -->
+        <div class="player-stage" v-if="currentSong">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="mini-cover-thumb photo-slot">
+                <img :src="currentSong.cover" :alt="currentSong.album" decoding="async">
+              </div>
+              <div>
+                <div class="small fw-bold" style="color: var(--accent-primary);">
+                  {{ currentSong.album }} · {{ currentSong.year }}
+                </div>
+                <h2 class="font-display fs-1 mb-0">{{ currentSong.title }}</h2>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="album-arrow-btn" @click="stepSong(-1)">◀ 上一首</button>
+              <button type="button" class="album-arrow-btn" @click="stepSong(1)">下一首 ▶</button>
+            </div>
+          </div>
+
+          <div class="video-frame-16x9">
+            <iframe
+              :key="currentSong.youtubeId"
+              :src="embedUrl"
+              :title="currentSong.title + ' 應援練習影片'"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="player-toolbar">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <button
+                type="button"
+                class="btn btn-sm fw-bold px-3 py-1"
+                :class="isCurrentMastered ? 'btn-editorial-solid' : 'album-arrow-btn'"
+                @click="toggleCurrentMastered"
+              >
+                {{ isCurrentMastered ? '✔ 本曲已練熟' : '＋ 標記為已練熟' }}
+              </button>
+              <button type="button" class="album-arrow-btn py-1 px-2" onclick="openFimbongTool('lightstick')">
+                💙 應援燈
+              </button>
+              <span class="small" style="color: var(--text-muted);">來源：{{ currentSong.channel }}</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <a
+                v-if="currentSong.cheeringGuideId"
+                :href="cheeringGuideUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="album-arrow-btn py-1 px-2 text-decoration-none"
+                style="font-size:0.78rem;"
+              >
+                🎤 {{ currentSong.cheeringGuideLabel || 'YouTube 應援字幕版' }} ↗
+              </a>
+              <a :href="watchUrl" target="_blank" rel="noopener noreferrer" class="small fw-bold text-decoration-none" style="color: var(--accent-primary);">
+                於 YouTube 開啟 ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="song-tip-banner" v-if="currentSong.tip">
+            <strong style="color: var(--accent-primary);">應援重點：</strong>{{ currentSong.tip }}
+          </div>
+
+          <!-- 個人練唱筆記 -->
+          <div class="mt-4 pt-3 border-top" style="border-color: var(--border-soft) !important;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <label for="songNoteBox" class="small fw-bold mb-0">《{{ currentSong.title }}》個人練唱筆記</label>
+              <div class="d-flex align-items-center gap-3">
+                <button type="button" class="album-arrow-btn py-0 px-2" style="font-size:0.74rem;" @click="exportAllNotes" v-if="hasAnyNotes">
+                  📋 複製全部筆記
+                </button>
+                <span class="small" style="color: var(--text-muted);">
+                  <span v-if="noteSavedStamp" class="me-2 fw-bold" style="color: var(--accent-primary);">✓ 已儲存</span>
+                  {{ currentSongNote.length }} 字
+                </span>
+              </div>
+            </div>
+            <textarea
+              id="songNoteBox"
+              rows="2"
+              class="note-textarea"
+              v-model="songNotes[currentSong.id]"
+              @input="onNoteInput"
+              placeholder="記下容易搶拍的時間點或應援重點（自動儲存於本機）..."
+            ></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- 簡約粉絲站頁尾 -->
+  <footer class="editorial-footer py-5 mt-4">
+    <div class="container">
+      <div class="row gy-4 align-items-start">
+        <div class="col-lg-4">
+          <div class="font-display fs-4">LE SSERAFIM · FEARNOT TAIWAN</div>
+          <p class="small mt-2 mb-0" style="color: var(--text-muted);">
+            非官方粉絲自製應援網站，所有藝人肖像與音樂著作權均歸 SOURCE MUSIC / HYBE 所有。
+          </p>
+        </div>
+        <div class="col-lg-4">
+          <div class="font-mono-meta fw-bold mb-2" style="color: var(--accent-primary);">站內導覽</div>
+          <ul class="footer-nav-links">
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="members.html">成員介紹</a></li>
+            <li><a href="fanchant.html">歌曲應援</a></li>
+            <li><a href="spots.html">台灣踩點</a></li>
+            <li><a href="worldcup.html">歌曲世界盃</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <div class="font-mono-meta fw-bold mb-2" style="color: var(--accent-primary);">LE SSERAFIM 官方頻道</div>
+          <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+            <a href="https://sourcemusic.com/ko/lesserafim/profile/" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">SOURCE MUSIC</a>
+            <a href="https://www.youtube.com/@LESSERAFIM_official" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">YOUTUBE</a>
+            <a href="https://www.instagram.com/le_sserafim/" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">INSTAGRAM</a>
+            <a href="https://x.com/le_sserafim" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">X</a>
+            <a href="https://weverse.io/lesserafim" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">WEVERSE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          selectedSongId: 'fc01',
+          searchKeyword: '',
+          selectedAlbum: 'ALL',
+          listPreset: 'all',
+          concertIds: window.LSF_DATA.concertHighlightFanchants || [],
+          confirmReset: false,
+          noteSavedStamp: false,
+          masteredIds: [],
+          songNotes: {},
+          songs: window.LSF_DATA.fanchants
+        };
+      },
+
+      computed: {
+        currentSongIndex() {
+          const idx = this.songs.findIndex(s => s.id === this.selectedSongId);
+          return idx >= 0 ? idx : 0;
+        },
+        currentSong() {
+          return this.songs[this.currentSongIndex];
+        },
+        embedUrl() {
+          return 'https://www.youtube.com/embed/' + this.currentSong.youtubeId + '?rel=0';
+        },
+        watchUrl() {
+          return 'https://www.youtube.com/watch?v=' + this.currentSong.youtubeId;
+        },
+        cheeringGuideUrl() {
+          return this.currentSong.cheeringGuideId
+            ? 'https://www.youtube.com/watch?v=' + this.currentSong.cheeringGuideId
+            : '';
+        },
+        isCurrentMastered() {
+          return this.masteredIds.includes(this.currentSong.id);
+        },
+        currentSongNote() {
+          return this.songNotes[this.currentSong.id] || '';
+        },
+        uniqueAlbums() {
+          return [...new Set(this.songs.map(s => s.album))];
+        },
+        filteredSongs() {
+          const kw = this.searchKeyword.toLowerCase();
+          return this.songs.filter(song => {
+            const matchAlbum = this.selectedAlbum === 'ALL' || song.album === this.selectedAlbum;
+            const matchText = !kw || song.title.toLowerCase().includes(kw) || song.album.toLowerCase().includes(kw);
+            const matchPreset = this.listPreset === 'all'
+              || (this.listPreset === 'concert' && this.concertIds.includes(song.id))
+              || (this.listPreset === 'unpracticed' && !this.masteredIds.includes(song.id));
+            return matchAlbum && matchText && matchPreset;
+          });
+        },
+        hasAnyNotes() {
+          return Object.values(this.songNotes).some(v => v && v.trim().length > 0);
+        },
+        masteredCount() {
+          return this.masteredIds.length;
+        },
+        masteryPercent() {
+          return Math.round((this.masteredIds.length / this.songs.length) * 100);
+        }
+      },
+
+      methods: {
+        selectSong(id) {
+          this.selectedSongId = id;
+          this.noteSavedStamp = false;
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('song', id);
+            history.replaceState(null, '', url.toString());
+          } catch (e) {}
+        },
+        stepSong(delta) {
+          const pool = this.filteredSongs.length > 0 ? this.filteredSongs : this.songs;
+          const pos = pool.findIndex(s => s.id === this.selectedSongId);
+          const nextIdx = pos >= 0 ? (pos + delta + pool.length) % pool.length : 0;
+          this.selectSong(pool[nextIdx].id);
+        },
+        jumpNextUnpracticed() {
+          const unpracticed = this.songs.filter(s => !this.masteredIds.includes(s.id));
+          if (unpracticed.length === 0) return;
+          const pick = unpracticed[Math.floor(Math.random() * unpracticed.length)];
+          this.selectSong(pick.id);
+          if (window.lsfToast) window.lsfToast('切換至未練熟：《' + pick.title + '》');
+        },
+        toggleCurrentMastered() {
+          const id = this.currentSong.id;
+          const pos = this.masteredIds.indexOf(id);
+          if (pos === -1) {
+            this.masteredIds.push(id);
+            if (window.lsfToast) window.lsfToast('✔ 《' + this.currentSong.title + '》已標記為練熟');
+          } else {
+            this.masteredIds.splice(pos, 1);
+          }
+          this.saveState();
+        },
+        onNoteInput() {
+          this.saveState();
+          this.noteSavedStamp = true;
+        },
+        setPreset(mode) {
+          this.listPreset = mode;
+        },
+        exportAllNotes() {
+          const lines = ['【LE SSERAFIM 歌曲應援練唱筆記】'];
+          this.songs.forEach(s => {
+            const note = (this.songNotes[s.id] || '').trim();
+            if (note) lines.push('• ' + s.title + '：' + note);
+          });
+          if (lines.length <= 1) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lines.join('\n')).then(() => {
+              if (window.lsfToast) window.lsfToast('📋 已複製 ' + (lines.length - 1) + ' 首曲目的練唱筆記！');
+            });
+          }
+        },
+        clearFilters() {
+          this.searchKeyword = '';
+          this.selectedAlbum = 'ALL';
+          this.listPreset = 'all';
+        },
+        handleResetClick() {
+          if (!this.confirmReset) {
+            this.confirmReset = true;
+            setTimeout(() => { this.confirmReset = false; }, 3500);
+            return;
+          }
+          this.masteredIds = [];
+          this.confirmReset = false;
+          this.saveState();
+          if (window.lsfToast) window.lsfToast('已重設應援練唱進度');
+        },
+        saveState() {
+          try {
+            localStorage.setItem('lsf_mastered_ids', JSON.stringify(this.masteredIds));
+            localStorage.setItem('lsf_song_notes', JSON.stringify(this.songNotes));
+          } catch (e) {}
+        },
+        loadState() {
+          try {
+            const savedIds = localStorage.getItem('lsf_mastered_ids');
+            const savedNotes = localStorage.getItem('lsf_song_notes');
+            if (savedIds) this.masteredIds = JSON.parse(savedIds);
+            if (savedNotes) this.songNotes = JSON.parse(savedNotes);
+          } catch (e) {}
+        }
+      },
+
+      mounted() {
+        this.loadState();
+        const songParam = new URLSearchParams(window.location.search).get('song');
+        if (songParam && this.songs.some(s => s.id === songParam)) {
+          this.selectedSongId = songParam;
+        }
+      }
+    }).mount('#fanchantApp');
+  </script>
+</body>
+</html>

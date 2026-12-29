@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LE SSERAFIM 台灣 FEARNOT 粉絲應援站：五位成員介紹、歷年 16 張發行 55 首原創曲目音樂室、25 首歌曲應援法練習、台灣演出與踩點指南、歌曲世界盃。">
+  <meta name="theme-color" content="#f8f4ee">
+  <meta property="og:title" content="LE SSERAFIM | FEARNOT TAIWAN 應援站">
+  <meta property="og:description" content="專為 FEARNOT 打造的 LE SSERAFIM 粉絲應援站，收錄完整團體與成員資訊、全專輯曲目、應援練習、台灣踩點與歌曲世界盃。">
+  <meta property="og:type" content="website">
+  <title>LE SSERAFIM | FEARNOT TAIWAN 應援站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23181411'/%3E%3Ctext x='32' y='41' font-family='Impact,Arial Black,sans-serif' font-size='25' fill='%23ffffff' text-anchor='middle' letter-spacing='1'%3ELSF%3C/text%3E%3C/svg%3E">
+
+  <script>
+    try {
+      var _t = localStorage.getItem('lsf_site_theme');
+      if (_t === 'dark' || _t === 'white') document.documentElement.classList.add('theme-' + _t);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .quick-stats-band {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+
+    .quick-stat-cell {
+      padding: 1.05rem 1.2rem;
+      border-right: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quick-stat-cell:last-child {
+      border-right: none;
+    }
+
+    .quick-stat-val {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.8rem;
+      line-height: 1.1;
+      color: var(--accent-primary);
+    }
+
+    .story-num-pill {
+      display: inline-block;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* 台灣演出重要足跡條 */
+    .tw-timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 2rem;
+    }
+
+    .tw-milestone-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .concert-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .concert-check-label input[type="checkbox"] {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: #d9341a;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .concert-check-label.is-done {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+
+    .concert-ready-pill {
+      background: rgba(217, 52, 26, 0.22);
+      border: 1px solid #d9341a;
+      color: #ff9c8a;
+      border-radius: 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+    }
+
+    .era-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .era-pill-btn {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .era-pill-btn:hover,
+    .era-pill-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .track-search-wrap {
+      position: relative;
+      flex: 1 1 250px;
+      max-width: 340px;
+    }
+
+    .track-search-input {
+      width: 100%;
+      background: var(--bg-page);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.42rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .track-search-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    .track-search-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      max-height: 260px;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-hover);
+      z-index: 50;
+      display: none;
+    }
+
+    .track-search-hit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.55rem 0.8rem;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .track-search-hit:hover {
+      background: var(--bg-surface);
+    }
+
+    .track-action-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Space Mono', 'Noto Sans TC', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-page);
+      color: var(--text-main);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .track-action-chip:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .track-action-chip.is-fanchant {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .track-action-chip.is-fanchant:hover {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .collab-note-strip {
+      margin-top: 1.5rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+    }
+
+    #randomSongResult {
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s ease;
+    }
+
+    #randomSongResult.is-picked {
+      border-color: var(--accent-primary) !important;
+    }
+
+    .jump-album-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .debut-badge-pill {
+      display: inline-block;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-family: 'Space Mono', 'Noto Sans TC', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .anniv-progress-wrap {
+      max-width: 440px;
+      margin: 1.4rem auto 0;
+    }
+
+    .anniv-progress-track {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .anniv-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-primary);
+      transition: width 0.5s ease;
+    }
+
+    /* 年度紀念日＆成員生日日曆條 */
+    .next-event-banner {
+      margin-top: 1.8rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .calendar-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-top: 0.9rem;
+    }
+
+    .cal-day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.6rem 0.4rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.75rem;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .cal-day-pill:hover {
+      border-color: var(--accent-primary);
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    .cal-day-pill.is-next {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .cal-day-pill.is-next .cal-sub {
+      color: var(--accent-primary-ink);
+      opacity: 0.92;
+    }
+
+    .cal-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 1199px) {
+      .tw-timeline-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .calendar-pills-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .quick-stats-band {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .quick-stat-cell:nth-child(2) { border-right: none; }
+      .quick-stat-cell:nth-child(1),
+      .quick-stat-cell:nth-child(2) { border-bottom: 1px solid var(--border-soft); }
+      .tw-timeline-grid {
+        grid-template-columns: 1fr;
+      }
+      .calendar-pills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-to-content">跳至主要內容</a>
+
+  <!-- 簡約 5 頁導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-editorial sticky-top" aria-label="主導覽列">
+    <div class="container">
+      <a class="brand-masthead" href="index.html">
+        <span class="font-display fs-3">LE SSERAFIM</span>
+        <span class="brand-pill">FEARNOT</span>
+      </a>
+
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="展開選單">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="members.html">成員介紹</a></li>
+          <li class="nav-item"><a class="nav-link" href="fanchant.html">歌曲應援</a></li>
+          <li class="nav-item"><a class="nav-link" href="spots.html">台灣踩點</a></li>
+          <li class="nav-item"><a class="nav-link" href="worldcup.html">歌曲世界盃</a></li>
+        </ul>
+
+        <div class="theme-switcher mt-2 mt-lg-0" role="group" aria-label="切換網站色調">
+          <button type="button" class="theme-btn active" aria-pressed="true" onclick="setSiteTheme('warm', this)">暖陽</button>
+          <button type="button" class="theme-btn" aria-pressed="false" onclick="setSiteTheme('dark', this)">深夜</button>
+          <button type="button" class="theme-btn" aria-pressed="false" onclick="setSiteTheme('white', this)">純白</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. 主視覺輪播 -->
+  <header id="hero-section" class="magazine-hero">
+    <div class="container">
+      <div id="mainHeroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6500">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#mainHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="主視覺 1"></button>
+          <button type="button" data-bs-target="#mainHeroCarousel" data-bs-slide-to="1" aria-label="主視覺 2"></button>
+          <button type="button" data-bs-target="#mainHeroCarousel" data-bs-slide-to="2" aria-label="主視覺 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="hero-frame photo-slot frame-hero">
+              <img src="images/hero_1.jpg" alt="LE SSERAFIM 五位成員團體合照" fetchpriority="high" decoding="async">
+              <div class="hero-scrim"></div>
+              <div class="hero-magazine-overlay">
+                <div>
+                  <span class="mag-tag">FEARNOT TAIWAN</span>
+                </div>
+                <div>
+                  <div class="font-serif-italic fs-4 mb-1" style="color: #ffd38c;">IM FEARLESS · Always Forward</div>
+                  <h1 class="hero-title-clean mb-2">LE SSERAFIM</h1>
+                  <p class="col-lg-6 small mb-4" style="color: rgba(255,255,255,0.88);">
+                    獻給 FEARNOT 的中文粉絲應援站！整理五位成員完整資料、歷年 16 張發行 55 首原創曲目、25 首歌曲應援教學、台灣踩點攻略與歌曲世界盃。
+                  </p>
+                  <div class="d-flex flex-wrap gap-3">
+                    <a href="members.html" class="btn btn-editorial-solid">認識五位成員</a>
+                    <a href="fanchant.html" class="btn btn-editorial-outline">練習歌曲應援</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="hero-frame photo-slot frame-hero">
+              <img src="images/hero_2.jpg" alt="LE SSERAFIM 舞台與活動合照" loading="lazy" decoding="async">
+              <div class="hero-scrim"></div>
+              <div class="hero-magazine-overlay">
+                <div>
+                  <span class="mag-tag" style="background:#5aa9d6; color:#07131a;">CONCERT FANCHANT</span>
+                </div>
+                <div>
+                  <div class="font-serif-italic fs-4 mb-1" style="color: #9ed9f7;">Raise Your Voice Together</div>
+                  <h2 class="hero-title-clean mb-2">FANCHANT</h2>
+                  <p class="col-lg-6 small mb-4" style="color: rgba(255,255,255,0.88);">
+                    看演唱會前必備！收錄 25 首官方應援曲練習影片、必嗨歌單快切與練唱進度紀錄，讓你現場一起大聲應援。
+                  </p>
+                  <div class="d-flex flex-wrap gap-3">
+                    <a href="fanchant.html" class="btn btn-editorial-solid">開始練習應援</a>
+                    <a href="spots.html" class="btn btn-editorial-outline">台灣踩點指南</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="hero-frame photo-slot frame-hero">
+              <img src="images/hero_3.jpg" alt="LE SSERAFIM 典禮造型合照" loading="lazy" decoding="async">
+              <div class="hero-scrim"></div>
+              <div class="hero-magazine-overlay">
+                <div>
+                  <span class="mag-tag" style="background:#cf1e28; color:#ffffff;">SONG WORLD CUP</span>
+                </div>
+                <div>
+                  <div class="font-serif-italic fs-4 mb-1" style="color: #f3e8ff;">Pick Your Ultimate Track</div>
+                  <h2 class="hero-title-clean mb-2">WORLD CUP</h2>
+                  <p class="col-lg-6 small mb-4" style="color: rgba(255,255,255,0.88);">
+                    從出道至今 55 首原創曲目正面交鋒！透過二選一單淘汰對決，選出你心中無可取代的 LE SSERAFIM 人生神曲。
+                  </p>
+                  <div class="d-flex flex-wrap gap-3">
+                    <a href="worldcup.html" class="btn btn-editorial-solid">立即參加對決</a>
+                    <a href="#discography-section" class="btn btn-editorial-outline">瀏覽歷年專輯</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainHeroCarousel" data-bs-slide="prev" aria-label="上一張主視覺">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainHeroCarousel" data-bs-slide="next" aria-label="下一張主視覺">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- 2. 認識 LE SSERAFIM -->
+    <section id="about-section" class="container py-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+        <div>
+          <div class="font-mono-meta" style="color: var(--accent-primary);">01 // ABOUT LE SSERAFIM</div>
+          <h2 class="font-display display-5 mb-0">認識 LE SSERAFIM</h2>
+        </div>
+        <span class="small" style="color: var(--text-muted);">HYBE × SOURCE MUSIC · 2022.05.02 出道</span>
+      </div>
+
+      <div class="quick-stats-band reveal-up">
+        <div class="quick-stat-cell">
+          <span class="quick-stat-val">2022.05.02</span>
+          <span class="small" style="color: var(--text-muted);">正式出道紀念日</span>
+        </div>
+        <div class="quick-stat-cell">
+          <span class="quick-stat-val">2022.08.08</span>
+          <span class="small" style="color: var(--text-muted);">粉絲名 FEARNOT 誕生</span>
+        </div>
+        <div class="quick-stat-cell">
+          <span class="quick-stat-val">16 / 55</span>
+          <span class="small" style="color: var(--text-muted);">歷年主要發行／原創曲目</span>
+        </div>
+        <div class="quick-stat-cell">
+          <span class="quick-stat-val">5 TIMES</span>
+          <span class="small" style="color: var(--text-muted);">2024–2026 來台大型演出</span>
+        </div>
+      </div>
+
+      <div class="editorial-grid-3">
+        <article class="story-card reveal-up">
+          <div class="story-photo photo-slot frame-portrait">
+            <img src="images/about_group.jpg" alt="LE SSERAFIM 五人團體介紹" loading="lazy" decoding="async">
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="story-num-pill">IDENTITY</span>
+              <span class="font-mono-meta" style="color: var(--text-muted); font-size:0.7rem;">2022.05.02 DEBUT</span>
+            </div>
+            <h3 class="font-display fs-3 mb-1">IM FEARLESS</h3>
+            <p class="small mb-0 flex-grow-1" style="color: var(--text-muted);">
+              團名由「IM FEARLESS」以字母易位重組而成，象徵不被世俗目光動搖、自信無畏地向前行；由金采源、宮脇咲良、許允眞、中村一葉與洪恩採五位成員組成。
+            </p>
+          </div>
+        </article>
+
+        <article class="story-card reveal-up">
+          <div class="story-photo photo-slot frame-portrait">
+            <img src="images/about_fearnot.jpg" alt="FEARNOT 粉絲名介紹" loading="lazy" decoding="async">
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="story-num-pill">FANDOM</span>
+              <span class="font-mono-meta" style="color: var(--text-muted); font-size:0.7rem;">2022.08.08 公開</span>
+            </div>
+            <h3 class="font-display fs-3 mb-1">FEARNOT（피어나）</h3>
+            <p class="small mb-0 flex-grow-1" style="color: var(--text-muted);">
+              於出道第 99 天公布！英文「FEARNOT」與韓文「綻放（피어나）」同音，寓意無所畏懼的 LE SSERAFIM 與熱愛她們的粉絲相遇後，讓每個瞬間都絢麗綻放。
+            </p>
+          </div>
+        </article>
+
+        <article class="story-card reveal-up">
+          <div class="story-photo photo-slot">
+            <img src="images/about_lightstick.jpg" alt="官方應援手燈 FIMBONG 與代表色" loading="lazy" decoding="async">
+          </div>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="story-num-pill">SYMBOL</span>
+              <span class="font-mono-meta" style="color: var(--text-muted); font-size:0.7rem;">PANTONE 7453 C</span>
+            </div>
+            <h3 class="font-display fs-3 mb-1">FEARLESS BLUE</h3>
+            <p class="small mb-0 flex-grow-1" style="color: var(--text-muted);">
+              官方代表色「FEARLESS BLUE（Pantone 7453 C）」取自星星燃燒至最高溫時綻放的藍光；官方手燈 FIMBONG 在萬人場館化作藍色燈海，成為最耀眼的連結。
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- 台灣演出重要足跡（2024–2026） -->
+      <div class="mt-5 pt-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <h3 class="h5 fw-bold mb-0">🇹🇼 LE SSERAFIM 台灣演出重要足跡（2024–2026）</h3>
+          <a href="spots.html" class="small fw-bold text-decoration-none" style="color: var(--accent-primary);">查看完整台灣踩點地圖 →</a>
+        </div>
+        <div class="tw-timeline-grid" id="twTimelineGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 歷年完整音樂室（16 張發行／55 首原創曲目） -->
+    <section id="discography-section" class="archive-band py-5 my-3">
+      <div class="container py-2">
+        <div class="mb-3">
+          <div class="font-mono-meta" style="color: var(--accent-primary);">02 // COMPLETE DISCOGRAPHY · 16 RELEASES / 55 TRACKS</div>
+          <h2 class="font-display display-5 mb-0">歷年完整音樂室</h2>
+        </div>
+
+        <div class="album-control-bar">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="album-select-wrap">
+              <label for="albumSelect" class="small fw-bold text-nowrap mb-0" style="color: var(--accent-primary);">
+                選擇發行：
+              </label>
+              <select id="albumSelect" class="album-select" aria-label="選擇專輯"></select>
+            </div>
+
+            <div class="album-nav-arrows">
+              <button type="button" class="album-arrow-btn" onclick="stepAlbum(-1)">◀ 上一張</button>
+              <span class="font-mono-meta fw-bold" id="albumPageIndicator">01 / 16</span>
+              <button type="button" class="album-arrow-btn" onclick="stepAlbum(1)">下一張 ▶</button>
+            </div>
+          </div>
+
+          <div class="era-filter-row">
+            <div class="d-flex flex-wrap gap-2" id="eraFilterBtns" role="group" aria-label="依發行類型篩選">
+              <button type="button" class="era-pill-btn active" data-cat="all">全部 (16)</button>
+              <button type="button" class="era-pill-btn" data-cat="kr-album">韓語正規／迷你 (7)</button>
+              <button type="button" class="era-pill-btn" data-cat="jp-release">日語原創發行 (5)</button>
+              <button type="button" class="era-pill-btn" data-cat="single-ost">單曲／OST (4)</button>
+            </div>
+
+            <div class="track-search-wrap">
+              <input
+                type="search"
+                id="discographySearch"
+                class="track-search-input"
+                placeholder="搜尋 55 首曲名或關鍵字（如 Ash、Kawaii）..."
+                autocomplete="off"
+                aria-label="搜尋全部曲目"
+              >
+              <div class="track-search-dropdown" id="trackSearchResults" role="listbox"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-5 align-items-start" id="albumStage">
+          <!-- 左：封面黑膠 + 隨機推歌 -->
+          <div class="col-lg-5">
+            <div class="vinyl-wrapper" id="vinylWrapper" title="點擊可滑出黑膠唱片">
+              <div class="vinyl-record">
+                <div class="vinyl-center-label" id="vinylLabel">FEARLESS</div>
+              </div>
+              <div class="cover-square photo-slot" id="albumCoverSlot"></div>
+            </div>
+
+            <div class="random-box">
+              <div class="font-mono-meta" style="color: var(--accent-primary);">DAILY PICK</div>
+              <div class="fw-bold mt-1 mb-2">🎧 今天不知道聽哪首？抽一首！</div>
+              <div id="randomSongResult" class="p-3 mb-3 border" style="border-color: var(--border-soft) !important; background: var(--bg-surface);">
+                <div class="fw-bold" id="randTitle">點擊按鈕隨機推薦</div>
+                <small class="d-block" style="color: var(--text-muted);" id="randDesc">從全部 55 首原創曲目中隨機抽選</small>
+                <div id="randJumpSlot"></div>
+              </div>
+              <button type="button" class="btn btn-editorial-solid w-100 py-2" id="randomSongBtn">抽取今日推薦曲</button>
+            </div>
+          </div>
+
+          <!-- 右：專輯曲目 -->
+          <div class="col-lg-7">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div class="font-mono-meta" style="color: var(--accent-primary);" id="albumMeta"></div>
+              <span class="font-mono-meta fw-bold" id="albumTrackCount" style="color: var(--text-muted);"></span>
+            </div>
+            <h3 class="font-display display-5 mb-1" id="albumTitle"></h3>
+            <p class="small mb-3" style="color: var(--text-muted);" id="albumSubtitle"></p>
+
+            <div class="border-top" style="border-color: var(--border-soft) !important;" id="albumTrackList"></div>
+            <div class="track-note-panel" id="eraDetailBox"></div>
+          </div>
+        </div>
+
+        <!-- 特別跨界聯名補充 -->
+        <div class="collab-note-strip d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <span class="font-mono-meta fw-bold me-2" style="color: var(--accent-primary);">SPECIAL COLLAB //</span>
+            <strong>LE SSERAFIM × YOASOBI〈the NOISE〉</strong>（2025.09.26 發行）— ZOZOTOWN 20 週年聯名企劃單曲，取樣經典名曲〈向夜晚奔去〉。
+          </div>
+          <a href="https://www.youtube.com/results?search_query=LE+SSERAFIM+YOASOBI+the+NOISE" target="_blank" rel="noopener noreferrer" class="track-action-chip">▶ 試聽 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 新手入坑指南 × 演唱會檢查清單 -->
+    <section id="guide-section" class="container py-5">
+      <div class="mb-4">
+        <div class="font-mono-meta" style="color: var(--accent-primary);">03 // FEARNOT HANDBOOK</div>
+        <h2 class="font-display display-5 mb-1">新手入坑指南 × 演唱會檢查清單</h2>
+        <p class="small mb-0" style="color: var(--text-muted);">
+          剛認識 LE SSERAFIM 或準備衝現場看控？右側清單支援直接打勾並自動記憶。
+        </p>
+      </div>
+
+      <div class="contrast-split reveal-up">
+        <div class="split-light-panel">
+          <div class="font-mono-meta" style="color: #a85a26;">FOR NEW FEARNOT</div>
+          <h3 class="font-display fs-1 mt-1 mb-2">新手入坑起手式</h3>
+          <ul class="editorial-checklist">
+            <li><strong>必看團綜：</strong>《LENIVERSE》與《DAY OFF》，也是官方角色 FIM'S CLUB 的誕生地</li>
+            <li><strong>必看舞台：</strong>年末頒獎典禮刀群舞、Coachella、2025 AAA 與 2026 金唱片舞台</li>
+            <li><strong>必聽收錄曲：</strong>《Sour Grapes》《BLUE FLAME》《Impurities》《Ash》《Need Your Company》</li>
+            <li><strong>認識五人：</strong>到 <a href="members.html" style="color:#d9341a; font-weight:700;">成員介紹</a> 查看五人歷程與創作作品</li>
+          </ul>
+          <div class="split-photo-box photo-slot">
+            <img src="images/guide_variety.jpg" alt="LE SSERAFIM 日常合照" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="split-dark-panel">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="font-mono-meta" style="color: #8ccbf0;">CONCERT CHECKLIST</span>
+            <span class="concert-ready-pill" id="concertReadyBadge">0 / 4 READY</span>
+          </div>
+          <h3 class="font-display fs-1 mt-1 mb-2">進場看控必備清單</h3>
+          <ul class="editorial-checklist" id="concertChecklist">
+            <li>
+              <label class="concert-check-label">
+                <input type="checkbox" data-check-id="ck1">
+                <span><strong>手燈電力：</strong>備妥 3 顆全新四號（AAA）鹼性電池並提前測試發光</span>
+              </label>
+            </li>
+            <li>
+              <label class="concert-check-label">
+                <input type="checkbox" data-check-id="ck2">
+                <span><strong>藍牙配對：</strong>下載官方 FIMBONG App 確認中控連線與韌體版本</span>
+              </label>
+            </li>
+            <li>
+              <label class="concert-check-label">
+                <input type="checkbox" data-check-id="ck3">
+                <span><strong>應援複習：</strong>記熟五人喊名序並於 <a href="fanchant.html" style="color:#ff8b75; font-weight:700;">歌曲應援</a> 練熟主打歌</span>
+              </label>
+            </li>
+            <li>
+              <label class="concert-check-label">
+                <input type="checkbox" data-check-id="ck4">
+                <span><strong>交通踩點：</strong>悠遊卡提前加值，並到 <a href="spots.html" style="color:#ff8b75; font-weight:700;">台灣踩點</a> 規劃場館交通</span>
+              </label>
+            </li>
+          </ul>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <button type="button" class="btn btn-sm fw-bold px-3 py-1" style="background:#7BA6DE; color:#08121f; border-radius:6px;" onclick="openFimbongTool('lightstick')">
+              💙 試玩虛擬 FIMBONG 手燈
+            </button>
+            <button type="button" class="btn btn-sm fw-bold px-3 py-1" style="background:rgba(255,255,255,0.12); color:#ffffff; border:1px solid rgba(255,255,255,0.28); border-radius:6px;" onclick="openFimbongTool('led')">
+              📣 演唱會 LED 應援字版
+            </button>
+          </div>
+          <div class="split-photo-box photo-slot">
+            <img src="images/guide_concert.jpg" alt="LE SSERAFIM 演唱會現場" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 探索專區 & 出道五週年倒數 -->
+    <section id="directory-section" class="container py-5">
+      <div class="mb-4">
+        <div class="font-mono-meta" style="color: var(--accent-primary);">04 // EXPLORE MORE</div>
+        <h2 class="font-display display-5 mb-0">站內專區快速導覽</h2>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3 reveal-up">
+          <a href="members.html" class="toc-card">
+            <span class="toc-page-num mb-2">01</span>
+            <h3 class="h5 fw-bold mb-2">成員介紹</h3>
+            <p class="small flex-grow-1 mb-3" style="color: var(--text-muted);">
+              金采源、宮脇咲良、許允眞、中村一葉、洪恩採完整檔案、創作紀錄與 FIM'S CLUB。
+            </p>
+            <span class="small fw-bold" style="color: var(--accent-primary);">前往查看 →</span>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal-up">
+          <a href="fanchant.html" class="toc-card">
+            <span class="toc-page-num mb-2">02</span>
+            <h3 class="h5 fw-bold mb-2">歌曲應援</h3>
+            <p class="small flex-grow-1 mb-3" style="color: var(--text-muted);">
+              25 首官方應援曲目影片、必嗨歌單快切與個人練唱進度筆記。
+            </p>
+            <span class="small fw-bold" style="color: var(--accent-primary);">前往練唱 →</span>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal-up">
+          <a href="spots.html" class="toc-card">
+            <span class="toc-page-num mb-2">03</span>
+            <h3 class="h5 fw-bold mb-2">台灣踩點</h3>
+            <p class="small flex-grow-1 mb-3" style="color: var(--text-muted);">
+              收錄來台大型演出聖地、成員私下真實踩點美食與我的追星行程表。
+            </p>
+            <span class="small fw-bold" style="color: var(--accent-primary);">跟著踩點 →</span>
+          </a>
+        </div>
+
+        <div class="col-md-6 col-lg-3 reveal-up">
+          <a href="worldcup.html" class="toc-card">
+            <span class="toc-page-num mb-2">04</span>
+            <h3 class="h5 fw-bold mb-2">歌曲世界盃</h3>
+            <p class="small flex-grow-1 mb-3" style="color: var(--text-muted);">
+              全 55 首曲目單淘汰二選一對決，測出你的終極本命神曲並留言應援。
+            </p>
+            <span class="small fw-bold" style="color: var(--accent-primary);">開始對決 →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 出道五週年倒數 -->
+      <div id="countdown-section" class="countdown-strip text-center reveal-up">
+        <div class="font-mono-meta mb-1" style="color: var(--accent-primary);">5TH ANNIVERSARY · 2027.05.02</div>
+        <h3 class="font-display fs-2 mb-2" id="countdownHeading">距離 LE SSERAFIM 出道五週年紀念日</h3>
+        <div class="debut-badge-pill" id="debutDaysBadge">DEBUT 2022.05.02 · 計算中...</div>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+          <div class="cd-unit">
+            <span class="cd-num" id="days">00</span>
+            <span class="font-mono-meta">DAYS</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-num" id="hours">00</span>
+            <span class="font-mono-meta">HRS</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-num" id="minutes">00</span>
+            <span class="font-mono-meta">MINS</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-num" id="seconds">00</span>
+            <span class="font-mono-meta">SECS</span>
+          </div>
+        </div>
+
+        <div class="anniv-progress-wrap">
+          <div class="d-flex justify-content-between font-mono-meta mb-1" style="color: var(--text-muted); font-size: 0.7rem;">
+            <span>4TH (2026.05.02)</span>
+            <span id="annivPctText">0%</span>
+            <span>5TH (2027.05.02)</span>
+          </div>
+          <div class="anniv-progress-track">
+            <div class="anniv-progress-fill" id="annivProgressFill"></div>
+          </div>
+        </div>
+
+        <!-- 年度紀念日與成員生日自動追蹤 -->
+        <div class="next-event-banner">
+          <div class="small fw-bold" id="nextAnnivHeadline" style="color: var(--accent-primary);">計算即將到來的紀念日...</div>
+          <div class="calendar-pills-grid" id="annivCalendarGrid"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 簡約粉絲站頁尾 -->
+  <footer class="editorial-footer py-5 mt-4">
+    <div class="container">
+      <div class="row gy-4 align-items-start">
+        <div class="col-lg-4">
+          <div class="font-display fs-4">LE SSERAFIM · FEARNOT TAIWAN</div>
+          <p class="small mt-2 mb-0" style="color: var(--text-muted);">
+            非官方粉絲自製應援網站，所有藝人肖像與音樂著作權均歸 SOURCE MUSIC / HYBE 所有。
+          </p>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="font-mono-meta fw-bold mb-2" style="color: var(--accent-primary);">站內導覽</div>
+          <ul class="footer-nav-links">
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="members.html">成員介紹</a></li>
+            <li><a href="fanchant.html">歌曲應援</a></li>
+            <li><a href="spots.html">台灣踩點</a></li>
+            <li><a href="worldcup.html">歌曲世界盃</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 text-lg-end">
+          <div class="font-mono-meta fw-bold mb-2" style="color: var(--accent-primary);">LE SSERAFIM 官方頻道</div>
+          <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+            <a href="https://sourcemusic.com/ko/lesserafim/profile/" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">SOURCE MUSIC</a>
+            <a href="https://www.youtube.com/@LESSERAFIM_official" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">YOUTUBE</a>
+            <a href="https://www.instagram.com/le_sserafim/" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">INSTAGRAM</a>
+            <a href="https://x.com/le_sserafim" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">X</a>
+            <a href="https://weverse.io/lesserafim" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">WEVERSE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+
+  <script>
+    (function () {
+      const albumsData = window.LSF_DATA.albums;
+      const allTracksPool = window.LSF_DATA.allTracks;
+      const twMilestones = window.LSF_DATA.taiwanMilestones;
+      const esc = window.lsfEscapeHtml;
+
+      let filteredAlbumIndices = albumsData.map((_, i) => i);
+      let currentAlbumIndex = 0;
+
+      // 1. 台灣演出足跡時間軸
+      const twGrid = document.getElementById('twTimelineGrid');
+      if (twGrid && twMilestones) {
+        twGrid.innerHTML = twMilestones.map(function (m) {
+          return `
+            <div class="tw-milestone-card">
+              <div class="font-mono-meta fw-bold mb-1" style="color: var(--accent-primary); font-size:0.72rem;">${esc(m.date)}</div>
+              <div class="fw-bold small mb-1">${esc(m.venue)}</div>
+              <div class="small mb-1" style="font-size:0.8rem;">${esc(m.event)}</div>
+              <div class="small" style="color: var(--text-muted); font-size:0.76rem;">${esc(m.note)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2. 互動看控檢查表
+      const CHECK_KEY = 'lsf_concert_checklist';
+      const checkInputs = document.querySelectorAll('#concertChecklist input[type="checkbox"]');
+      const readyBadge = document.getElementById('concertReadyBadge');
+
+      function updateConcertBadge() {
+        const doneCount = Array.from(checkInputs).filter(i => i.checked).length;
+        if (readyBadge) {
+          readyBadge.textContent = doneCount === checkInputs.length ? 'ALL READY ★' : `${doneCount} / ${checkInputs.length} READY`;
+        }
+      }
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '[]');
+        checkInputs.forEach(function (inp) {
+          const checked = saved.includes(inp.dataset.checkId);
+          inp.checked = checked;
+          inp.closest('.concert-check-label').classList.toggle('is-done', checked);
+        });
+      } catch (e) {}
+      updateConcertBadge();
+
+      checkInputs.forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          inp.closest('.concert-check-label').classList.toggle('is-done', inp.checked);
+          const ids = Array.from(checkInputs).filter(i => i.checked).map(i => i.dataset.checkId);
+          try { localStorage.setItem(CHECK_KEY, JSON.stringify(ids)); } catch (e) {}
+          updateConcertBadge();
+          if (ids.length === checkInputs.length) window.lsfToast('🎉 看控裝備全數就緒！');
+        });
+      });
+
+      // 3. 歷年完整音樂室
+      const albumSelect = document.getElementById('albumSelect');
+      const vinylWrapper = document.getElementById('vinylWrapper');
+
+      function populateAlbumDropdown(indices) {
+        albumSelect.innerHTML = '';
+        indices.forEach(function (idx) {
+          const album = albumsData[idx];
+          const opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = `${String(idx + 1).padStart(2, '0')}. ${album.title} (${album.tracks.length})`;
+          albumSelect.appendChild(opt);
+        });
+      }
+
+      function switchAlbum(idx, focusTrackIdx) {
+        if (idx < 0 || idx >= albumsData.length) idx = 0;
+        currentAlbumIndex = idx;
+        const album = albumsData[idx];
+
+        if (!filteredAlbumIndices.includes(idx)) {
+          filteredAlbumIndices = albumsData.map((_, i) => i);
+          populateAlbumDropdown(filteredAlbumIndices);
+          document.querySelectorAll('#eraFilterBtns .era-pill-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.cat === 'all');
+          });
+        }
+
+        albumSelect.value = idx;
+        const pos = filteredAlbumIndices.indexOf(idx) + 1;
+        document.getElementById('albumPageIndicator').textContent =
+          `${String(pos).padStart(2, '0')} / ${String(filteredAlbumIndices.length).padStart(2, '0')}`;
+
+        const stage = document.getElementById('albumStage');
+        stage.classList.remove('album-stage-fade');
+        void stage.offsetWidth;
+        stage.classList.add('album-stage-fade');
+
+        const vinylLabel = document.getElementById('vinylLabel');
+        vinylLabel.textContent = album.shortName;
+        vinylLabel.style.setProperty('--vinyl-accent', album.vinylColor || 'var(--accent-primary)');
+
+        document.getElementById('albumCoverSlot').innerHTML =
+          `<img src="${album.cover}" alt="${esc(album.title)} 專輯封面" loading="lazy" decoding="async">`;
+
+        document.getElementById('albumMeta').textContent = album.meta;
+        document.getElementById('albumTrackCount').textContent = `共 ${album.tracks.length} 首原創曲`;
+        document.getElementById('albumTitle').textContent = album.title;
+        document.getElementById('albumSubtitle').textContent = album.subtitle;
+
+        const listEl = document.getElementById('albumTrackList');
+        listEl.innerHTML = '';
+
+        let defaultTrackIdx = typeof focusTrackIdx === 'number'
+          ? focusTrackIdx
+          : album.tracks.findIndex(t => t.isTitle);
+        if (defaultTrackIdx === -1) defaultTrackIdx = 0;
+
+        album.tracks.forEach(function (track, tIdx) {
+          const row = document.createElement('div');
+          row.className = 'track-item' + (tIdx === defaultTrackIdx ? ' active-track' : '');
+          const ytQuery = encodeURIComponent('LE SSERAFIM ' + track.name);
+          const fanchantBadge = track.fanchantId
+            ? `<a href="fanchant.html?song=${track.fanchantId}" class="track-action-chip is-fanchant" onclick="event.stopPropagation()">應援 ↗</a>`
+            : '';
+
+          row.innerHTML = `
+            <div class="d-flex align-items-center gap-3 overflow-hidden">
+              <span class="font-display fs-5 flex-shrink-0" style="color: var(--accent-primary);">${track.num}</span>
+              <div class="overflow-hidden">
+                <div class="fw-bold text-truncate">
+                  ${esc(track.name)}
+                  ${track.isTitle ? '<span class="badge ms-1" style="background:var(--accent-primary); color:var(--accent-primary-ink); font-size:0.65rem;">TITLE</span>' : ''}
+                </div>
+                <small style="color: var(--text-muted);">${esc(album.title)}</small>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+              ${fanchantBadge}
+              <a href="https://www.youtube.com/results?search_query=${ytQuery}" target="_blank" rel="noopener noreferrer" class="track-action-chip" onclick="event.stopPropagation()">▶ 試聽</a>
+            </div>
+          `;
+          row.addEventListener('click', function () { selectAlbumTrack(tIdx, row); });
+          listEl.appendChild(row);
+        });
+
+        renderTrackDetail(album, album.tracks[defaultTrackIdx]);
+      }
+
+      function selectAlbumTrack(trackIdx, rowEl) {
+        document.querySelectorAll('#albumTrackList .track-item').forEach(el => el.classList.remove('active-track'));
+        rowEl.classList.add('active-track');
+        renderTrackDetail(albumsData[currentAlbumIndex], albumsData[currentAlbumIndex].tracks[trackIdx]);
+      }
+
+      function renderTrackDetail(album, track) {
+        const fanchantLink = track.fanchantId
+          ? `<a href="fanchant.html?song=${track.fanchantId}" class="track-action-chip is-fanchant ms-auto">前往練習應援 ↗</a>`
+          : '';
+        document.getElementById('eraDetailBox').innerHTML = `
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+            <div class="font-mono-meta fw-bold" style="color: var(--accent-primary);">
+              ${esc(album.shortName)} · TRACK ${track.num} // ${esc(track.name)}
+            </div>
+            ${fanchantLink}
+          </div>
+          <p class="small mb-0">${esc(track.desc)}</p>
+        `;
+      }
+
+      window.stepAlbum = function (delta) {
+        const pos = filteredAlbumIndices.indexOf(currentAlbumIndex);
+        const nextPos = (pos + delta + filteredAlbumIndices.length) % filteredAlbumIndices.length;
+        switchAlbum(filteredAlbumIndices[nextPos]);
+      };
+
+      albumSelect.addEventListener('change', function () { switchAlbum(Number(this.value)); });
+      if (vinylWrapper) {
+        vinylWrapper.addEventListener('click', function () { vinylWrapper.classList.toggle('is-spinning'); });
+      }
+
+      document.getElementById('eraFilterBtns').addEventListener('click', function (e) {
+        const btn = e.target.closest('.era-pill-btn');
+        if (!btn) return;
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('#eraFilterBtns .era-pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        filteredAlbumIndices = albumsData
+          .map((a, i) => ({ cat: a.category, idx: i }))
+          .filter(item => cat === 'all' || item.cat === cat)
+          .map(item => item.idx);
+        populateAlbumDropdown(filteredAlbumIndices);
+        switchAlbum(filteredAlbumIndices[0]);
+      });
+
+      const searchInput = document.getElementById('discographySearch');
+      const searchDropdown = document.getElementById('trackSearchResults');
+
+      searchInput.addEventListener('input', function () {
+        const kw = this.value.trim().toLowerCase();
+        if (!kw) {
+          searchDropdown.style.display = 'none';
+          return;
+        }
+        const hits = allTracksPool.filter(t =>
+          t.title.toLowerCase().includes(kw) || t.album.toLowerCase().includes(kw) || t.desc.toLowerCase().includes(kw)
+        );
+        if (hits.length === 0) {
+          searchDropdown.innerHTML = '<div class="p-3 small" style="color:var(--text-muted);">找不到符合的歌曲</div>';
+        } else {
+          searchDropdown.innerHTML = hits.slice(0, 10).map(t => `
+            <button type="button" class="track-search-hit" data-aidx="${t.albumIdx}" data-tidx="${t.trackIdx}">
+              <div>
+                <div class="fw-bold">${esc(t.title)}</div>
+                <div class="small" style="color:var(--text-muted); font-size:0.74rem;">${esc(t.album)} · ${t.year}</div>
+              </div>
+              <span class="small fw-bold" style="color:var(--accent-primary);">查看 →</span>
+            </button>
+          `).join('');
+        }
+        searchDropdown.style.display = 'block';
+      });
+
+      searchDropdown.addEventListener('click', function (e) {
+        const btn = e.target.closest('.track-search-hit');
+        if (!btn) return;
+        const aIdx = Number(btn.dataset.aidx);
+        const tIdx = Number(btn.dataset.tidx);
+        switchAlbum(aIdx, tIdx);
+        searchDropdown.style.display = 'none';
+        searchInput.value = '';
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.track-search-wrap')) searchDropdown.style.display = 'none';
+      });
+
+      populateAlbumDropdown(filteredAlbumIndices);
+      const albumParam = new URLSearchParams(window.location.search).get('album');
+      if (albumParam) {
+        const lower = albumParam.toLowerCase();
+        const foundIdx = albumsData.findIndex(a => a.key === lower || a.shortName.toLowerCase() === lower);
+        if (foundIdx >= 0) currentAlbumIndex = foundIdx;
+      }
+      switchAlbum(currentAlbumIndex);
+
+      // 4. 隨機推歌
+      document.getElementById('randomSongBtn').addEventListener('click', function () {
+        const pick = allTracksPool[Math.floor(Math.random() * allTracksPool.length)];
+        const resultBox = document.getElementById('randomSongResult');
+        resultBox.classList.add('is-picked');
+        document.getElementById('randTitle').textContent = `🎵 ${pick.title}`;
+        document.getElementById('randDesc').textContent = `【${pick.album}】${pick.desc}`;
+
+        const jumpSlot = document.getElementById('randJumpSlot');
+        jumpSlot.innerHTML = '';
+        const jumpBtn = document.createElement('button');
+        jumpBtn.type = 'button';
+        jumpBtn.className = 'jump-album-link';
+        jumpBtn.textContent = `切換至《${pick.album}》→`;
+        jumpBtn.addEventListener('click', function () {
+          switchAlbum(pick.albumIdx, pick.trackIdx);
+          document.getElementById('albumStage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        jumpSlot.appendChild(jumpBtn);
+      });
+
+      // 5. 五週年倒數
+      function updateCountdown() {
+        const now = Date.now();
+        const debut = new Date('2022-05-02T00:00:00').getTime();
+        const prevAnniv = new Date('2026-05-02T00:00:00').getTime();
+        const target = new Date('2027-05-02T00:00:00').getTime();
+
+        const elapsedDays = Math.max(0, Math.floor((now - debut) / (1000 * 60 * 60 * 24)));
+        document.getElementById('debutDaysBadge').textContent =
+          `DEBUT 2022.05.02 · 已陪伴 FEARNOT 第 ${elapsedDays.toLocaleString()} 天`;
+
+        const yearPct = Math.min(100, Math.max(0, ((now - prevAnniv) / (target - prevAnniv)) * 100));
+        document.getElementById('annivProgressFill').style.width = yearPct.toFixed(1) + '%';
+        document.getElementById('annivPctText').textContent = yearPct.toFixed(1) + '%';
+
+        const diff = target - now;
+        if (diff <= 0) {
+          document.getElementById('countdownHeading').textContent = '🎉 HAPPY 5TH ANNIVERSARY LE SSERAFIM!';
+          ['days', 'hours', 'minutes', 'seconds'].forEach(id => { document.getElementById(id).textContent = '00'; });
+          return;
+        }
+        document.getElementById('days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+        document.getElementById('hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 6. 年度重要紀念日＆成員生日智慧倒數
+      const annivs = window.LSF_DATA.anniversaries || [];
+      if (annivs.length > 0) {
+        const nowDate = new Date();
+        const todayStart = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
+
+        const computed = annivs.map(function (ev) {
+          let nextDate = new Date(todayStart.getFullYear(), ev.month - 1, ev.day);
+          if (nextDate < todayStart) {
+            nextDate = new Date(todayStart.getFullYear() + 1, ev.month - 1, ev.day);
+          }
+          const daysLeft = Math.round((nextDate - todayStart) / (1000 * 60 * 60 * 24));
+          return Object.assign({}, ev, { daysLeft: daysLeft, nextYear: nextDate.getFullYear() });
+        });
+
+        const closest = computed.reduce((best, cur) => (cur.daysLeft < best.daysLeft ? cur : best), computed[0]);
+        const headEl = document.getElementById('nextAnnivHeadline');
+        if (headEl) {
+          headEl.textContent = closest.daysLeft === 0
+            ? `🎉 就是今天！${closest.emoji} ${closest.title}快樂！`
+            : `📅 下一個紀念日：${closest.emoji} ${closest.title}（${closest.nextYear}.${String(closest.month).padStart(2, '0')}.${String(closest.day).padStart(2, '0')} · 還有 ${closest.daysLeft} 天）`;
+        }
+
+        const calGrid = document.getElementById('annivCalendarGrid');
+        if (calGrid) {
+          calGrid.innerHTML = computed.map(function (ev) {
+            const isNext = ev.month === closest.month && ev.day === closest.day;
+            const dateStr = `${String(ev.month).padStart(2, '0')}/${String(ev.day).padStart(2, '0')}`;
+            const shortTitle = ev.title.replace('LE SSERAFIM ', '').replace(' 粉絲名誕生紀念日', ' 命名日').replace(' 生日', '').replace(/ [A-Z ]+/, '');
+            const tag = ev.memberSlug ? 'a' : 'div';
+            const hrefAttr = ev.memberSlug ? ` href="members.html?member=${ev.memberSlug}"` : '';
+            return `
+              <${tag}${hrefAttr} class="cal-day-pill${isNext ? ' is-next' : ''}">
+                <span class="font-mono-meta fw-bold">${ev.emoji} ${dateStr}</span>
+                <span class="fw-bold mt-1">${esc(shortTitle)}</span>
+                <span class="cal-sub">${ev.daysLeft === 0 ? 'TODAY!' : ev.daysLeft + ' 天後'}</span>
+              </${tag}>
+            `;
+          }).join('');
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

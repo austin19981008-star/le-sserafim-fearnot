@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LE SSERAFIM 台灣踩點地圖：整理 2024–2026 來台大型演出場館、成員私下真實造訪的台灣美食與景點，以及看控前後實用的追星行程規劃。">
+  <meta name="theme-color" content="#f8f4ee">
+  <title>台灣踩點 | LE SSERAFIM · FEARNOT TAIWAN</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23181411'/%3E%3Ctext x='32' y='41' font-family='Impact,Arial Black,sans-serif' font-size='25' fill='%23ffffff' text-anchor='middle' letter-spacing='1'%3ELSF%3C/text%3E%3C/svg%3E">
+
+  <script>
+    try {
+      var _t = localStorage.getItem('lsf_site_theme');
+      if (_t === 'dark' || _t === 'white') document.documentElement.classList.add('theme-' + _t);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* 成員真實私下足跡精選卡 */
+    .footprint-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .footprint-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .footprint-card.is-saved {
+      border-color: var(--accent-primary);
+    }
+
+    .route-preset-btn {
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .route-preset-btn:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .filter-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 1.35rem 1.45rem;
+    }
+
+    .filter-group-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spot-pill-btn {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .spot-pill-btn:hover,
+    .spot-pill-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .spot-search-input {
+      background: var(--bg-page);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.48rem 0.85rem;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+
+    .spot-search-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    .itinerary-drawer {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      margin-top: 1.15rem;
+    }
+
+    .itinerary-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .itinerary-remove-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent-primary);
+      font-weight: 900;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .spots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .spot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .spot-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .spot-card.is-saved {
+      border-color: var(--accent-primary);
+    }
+
+    .spot-photo-box {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      position: relative;
+    }
+
+    .spot-card:hover .spot-photo-box img {
+      transform: scale(1.04);
+    }
+
+    .spot-badges-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .spot-badge-city {
+      background: rgba(18, 18, 22, 0.82);
+      color: #ffffff;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+    }
+
+    .spot-badge-cat {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+    }
+
+    .spot-card-body {
+      padding: 1.35rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .spot-detail-panel {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+    }
+
+    .spot-detail-row { margin-bottom: 0.4rem; }
+    .spot-detail-row:last-child { margin-bottom: 0; }
+
+    .spot-actions-bar {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-save-spot {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-save-spot.is-active,
+    .btn-save-spot:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .btn-toggle-detail {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      cursor: pointer;
+    }
+
+    .btn-toggle-detail:hover {
+      background: var(--bg-surface);
+    }
+
+    .map-ext-link {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    .map-ext-link:hover { text-decoration: underline; }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text-main);
+      border: none;
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-question:hover { background: var(--bg-surface); }
+
+    .faq-arrow {
+      color: var(--accent-primary);
+      transition: transform 0.22s ease;
+    }
+
+    .faq-item.is-open .faq-arrow { transform: rotate(180deg); }
+
+    .faq-answer {
+      display: none;
+      padding: 0.85rem 1.25rem 1.05rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    @media (max-width: 1199px) {
+      .footprint-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 991px) {
+      .spots-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      .footprint-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-to-content">跳至台灣踩點地圖</a>
+
+  <!-- 簡約 5 頁導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-editorial sticky-top" aria-label="主導覽列">
+    <div class="container">
+      <a class="brand-masthead" href="index.html">
+        <span class="font-display fs-3">LE SSERAFIM</span>
+        <span class="brand-pill">FEARNOT</span>
+      </a>
+
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="展開選單">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="members.html">成員介紹</a></li>
+          <li class="nav-item"><a class="nav-link" href="fanchant.html">歌曲應援</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="spots.html">台灣踩點</a></li>
+          <li class="nav-item"><a class="nav-link" href="worldcup.html">歌曲世界盃</a></li>
+        </ul>
+
+        <div class="theme-switcher mt-2 mt-lg-0" role="group" aria-label="切換網站色調">
+          <button type="button" class="theme-btn active" aria-pressed="true" onclick="setSiteTheme('warm', this)">暖陽</button>
+          <button type="button" class="theme-btn" aria-pressed="false" onclick="setSiteTheme('dark', this)">深夜</button>
+          <button type="button" class="theme-btn" aria-pressed="false" onclick="setSiteTheme('white', this)">純白</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 頁首 -->
+  <header class="page-header-band">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+          <div class="font-mono-meta" style="color: var(--accent-primary);">TAIWAN PILGRIMAGE GUIDE</div>
+          <h1 class="font-display display-4 mb-1">台灣踩點地圖</h1>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            完整整理 LE SSERAFIM 2024–2026 來台大型演出聖地、成員私下真實踩點美食與看控周邊推薦，支援收藏行程一鍵複製。
+          </p>
+        </div>
+        <div class="small fw-bold px-3 py-2 border rounded" style="border-color: var(--border-soft) !important; background: var(--bg-card);">
+          已收藏踩點：<strong id="savedCountBadge" style="color: var(--accent-primary);">0</strong> 處
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container py-5">
+
+    <!-- 1. 成員真實來台足跡精選 -->
+    <section class="mb-5">
+      <div class="mb-3">
+        <div class="font-mono-meta" style="color: var(--accent-primary);">VERIFIED FOOTPRINTS</div>
+        <h2 class="h4 fw-bold mb-1">成員真實來台同款足跡精選</h2>
+        <p class="small mb-0" style="color: var(--text-muted);">
+          以下五處皆為 LE SSERAFIM 來台演出或私下公開分享過的真實造訪地點：
+        </p>
+      </div>
+
+      <div class="footprint-grid" id="footprintGrid">
+        <article class="footprint-card" data-id="fp-dome" data-title="臺北大巨蛋" data-address="台北市信義區忠孝東路四段 515 號（捷運國父紀念館站 5 號出口）">
+          <div class="font-mono-meta fw-bold mb-1" style="color: var(--accent-primary); font-size:0.7rem;">2026.01.10 · 全員</div>
+          <h3 class="h6 fw-bold mb-1">臺北大巨蛋</h3>
+          <p class="small flex-grow-1 mb-2" style="color: var(--text-muted); font-size:0.8rem;">
+            出席第 40 屆韓國金唱片獎（GDA）登台演出，並於台北捷運國父紀念館站等站點獻聲歡迎廣播。
+          </p>
+          <div class="d-flex justify-content-between align-items-center gap-2 pt-2 border-top" style="border-color: var(--border-soft) !important;">
+            <button type="button" class="btn-save-spot py-1 px-2" style="font-size:0.73rem;">＋ 加入行程</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=臺北大巨蛋" target="_blank" rel="noopener noreferrer" class="map-ext-link">地圖 ↗</a>
+          </div>
+        </article>
+
+        <article class="footprint-card" data-id="fp-ningxia" data-title="寧夏夜市" data-address="台北市大同區寧夏路（捷運雙連站／中山站步行約 8 分鐘）">
+          <div class="font-mono-meta fw-bold mb-1" style="color: var(--accent-primary); font-size:0.7rem;">2026.11 · 采源・允眞</div>
+          <h3 class="h6 fw-bold mb-1">寧夏夜市</h3>
+          <p class="small flex-grow-1 mb-2" style="color: var(--text-muted); font-size:0.8rem;">
+            《PUREFLOW》台北場空檔私下造訪大啖台灣小吃，還意外在街頭巧遇 FEARNOT 相約演唱會見！
+          </p>
+          <div class="d-flex justify-content-between align-items-center gap-2 pt-2 border-top" style="border-color: var(--border-soft) !important;">
+            <button type="button" class="btn-save-spot py-1 px-2" style="font-size:0.73rem;">＋ 加入行程</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=寧夏夜市" target="_blank" rel="noopener noreferrer" class="map-ext-link">地圖 ↗</a>
+          </div>
+        </article>
+
+        <article class="footprint-card" data-id="fp-yaboo" data-title="鴉埠咖啡 YABOO" data-address="台北市大安區永康街 41 巷 26 號（捷運東門站 5 號出口）">
+          <div class="font-mono-meta fw-bold mb-1" style="color: var(--accent-primary); font-size:0.7rem;">台北大安 · 咲良・一葉・恩採</div>
+          <h3 class="h6 fw-bold mb-1">鴉埠咖啡 YABOO</h3>
+          <p class="small flex-grow-1 mb-2" style="color: var(--text-muted); font-size:0.8rem;">
+            永康街靜巷老字號文青咖啡廳，宮脇咲良與店貓的溫馨合照曝光後成為粉絲朝聖跑咖熱點。
+          </p>
+          <div class="d-flex justify-content-between align-items-center gap-2 pt-2 border-top" style="border-color: var(--border-soft) !important;">
+            <button type="button" class="btn-save-spot py-1 px-2" style="font-size:0.73rem;">＋ 加入行程</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=鴉埠咖啡+YABOO" target="_blank" rel="noopener noreferrer" class="map-ext-link">地圖 ↗</a>
+          </div>
+        </article>
+
+        <article class="footprint-card" data-id="fp-tartclub" data-title="Tart Club 蛋塔俱樂部" data-address="台北市中山區中山站周邊（許允眞推薦開心果蛋塔）">
+          <div class="font-mono-meta fw-bold mb-1" style="color: var(--accent-primary); font-size:0.7rem;">台北中山 · 許允眞</div>
+          <h3 class="h6 fw-bold mb-1">Tart Club 蛋塔俱樂部</h3>
+          <p class="small flex-grow-1 mb-2" style="color: var(--text-muted); font-size:0.8rem;">
+            許允眞在社群大力稱讚的人氣蛋塔店（特別是杜拜開心果巧克力口味），引爆台灣粉絲排隊打卡潮。
+          </p>
+          <div class="d-flex justify-content-between align-items-center gap-2 pt-2 border-top" style="border-color: var(--border-soft) !important;">
+            <button type="button" class="btn-save-spot py-1 px-2" style="font-size:0.73rem;">＋ 加入行程</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=Tart+Club+蛋塔俱樂部+中山" target="_blank" rel="noopener noreferrer" class="map-ext-link">地圖 ↗</a>
+          </div>
+        </article>
+
+        <article class="footprint-card" data-id="fp-jiufen" data-title="九份老街" data-address="新北市瑞芳區基山街（臺鐵瑞芳站轉乘公車上山）">
+          <div class="font-mono-meta fw-bold mb-1" style="color: var(--accent-primary); font-size:0.7rem;">新北瑞芳 · 允眞・一葉</div>
+          <h3 class="h6 fw-bold mb-1">九份老街</h3>
+          <p class="small flex-grow-1 mb-2" style="color: var(--text-muted); font-size:0.8rem;">
+            品嚐芋圓與剉冰、放天燈並在充滿紅燈籠的山城階梯拍下台灣感性畫報美照。
+          </p>
+          <div class="d-flex justify-content-between align-items-center gap-2 pt-2 border-top" style="border-color: var(--border-soft) !important;">
+            <button type="button" class="btn-save-spot py-1 px-2" style="font-size:0.73rem;">＋ 加入行程</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=九份老街" target="_blank" rel="noopener noreferrer" class="map-ext-link">地圖 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. 篩選控制列與我的行程匣 -->
+    <section id="spots-filter-section" class="filter-panel mb-5">
+      <div class="row g-3 align-items-center">
+        <div class="col-lg-6">
+          <div class="small fw-bold mb-2" style="color: var(--text-muted);">依縣市篩選</div>
+          <div class="filter-group-row" id="regionFilters">
+            <button type="button" class="spot-pill-btn active" data-region="all">全部地區 (8)</button>
+            <button type="button" class="spot-pill-btn" data-region="taipei">台北 (5)</button>
+            <button type="button" class="spot-pill-btn" data-region="taoyuan">桃園／林口 (2)</button>
+            <button type="button" class="spot-pill-btn" data-region="kaohsiung">高雄 (1)</button>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="small fw-bold mb-2" style="color: var(--text-muted);">依類型篩選</div>
+          <div class="filter-group-row" id="categoryFilters">
+            <button type="button" class="spot-pill-btn active" data-category="all">全部類型</button>
+            <button type="button" class="spot-pill-btn" data-category="stage">演出聖地</button>
+            <button type="button" class="spot-pill-btn" data-category="hangout">足跡＆追星圈</button>
+            <button type="button" class="spot-pill-btn" data-category="food">看控美食</button>
+          </div>
+        </div>
+
+        <div class="col-md-7 mt-3">
+          <input
+            type="search"
+            id="spotSearchInput"
+            class="spot-search-input"
+            placeholder="搜尋地點、捷運站或關鍵字（如林口、大巨蛋、蛋塔、高雄）..."
+            aria-label="搜尋台灣踩點地點"
+          >
+        </div>
+
+        <div class="col-md-5 mt-3 d-flex flex-wrap justify-content-md-end align-items-center gap-2">
+          <span class="small me-auto me-md-2" style="color: var(--text-muted);">
+            顯示 <strong id="visibleCountText" style="color: var(--accent-primary);">8</strong> / 8 處
+          </span>
+          <button type="button" class="album-arrow-btn py-1 px-2" id="expandAllBtn">全部展開</button>
+          <button type="button" class="album-arrow-btn py-1 px-2" id="collapseAllBtn">全部收合</button>
+        </div>
+      </div>
+
+      <!-- 我的台灣踩點行程表 -->
+      <div class="itinerary-drawer">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+          <div class="small fw-bold" style="color: var(--accent-primary);">我的台灣踩點行程表</div>
+          <div class="d-flex align-items-center gap-3">
+            <button type="button" class="album-arrow-btn py-1 px-2" id="copyItineraryBtn" style="font-size:0.75rem; display:none;">
+              📋 複製行程文字
+            </button>
+            <button type="button" class="btn btn-sm p-0 border-0 small" id="clearItineraryBtn" style="color: var(--text-muted); text-decoration: underline; display:none;">
+              清空行程
+            </button>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <span class="small" style="color: var(--text-muted); font-size:0.76rem;">一鍵套用推薦路線：</span>
+          <button type="button" class="route-preset-btn" data-route="taipei-food">☕ 成員同款美食咖啡日</button>
+          <button type="button" class="route-preset-btn" data-route="taipei-stage">🏟️ 台北演出聖地巡禮</button>
+          <button type="button" class="route-preset-btn" data-route="linkou-concert">🚆 林口專場看控動線</button>
+        </div>
+        <div id="itineraryList" class="d-flex flex-wrap gap-2 align-items-center">
+          <span class="small" style="color: var(--text-muted);">點擊卡片上的「＋ 加入行程」，或直接套用上方推薦路線！</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 8 處台灣重點場館與商圈卡片 -->
+    <section class="spots-grid" id="spotsGrid">
+
+      <!-- 1. 台北小巨蛋 -->
+      <article class="spot-card" data-id="spot-arena" data-title="台北小巨蛋" data-address="台北市松山區南京東路四段 2 號（捷運台北小巨蛋站 2 號出口）" data-region="taipei" data-category="stage">
+        <div class="spot-photo-box photo-slot frame-portrait">
+          <div class="spot-badges-overlay">
+            <span class="spot-badge-city">台北</span>
+            <span class="spot-badge-cat">演出聖地</span>
+          </div>
+          <img src="images/spot_arena.jpg" alt="台北小巨蛋" loading="lazy" decoding="async">
+        </div>
+        <div class="spot-card-body">
+          <div class="font-mono-meta" style="color: var(--accent-primary);">2024.01.27 // 紅白藝能大賞首登台</div>
+          <h2 class="font-display fs-3 mb-1">台北小巨蛋 · TAIPEI ARENA</h2>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            2024 年 1 月 27 日受邀登上《2024 超級巨星紅白藝能大賞》錄影舞台（除夕 2/9 播出），是 LE SSERAFIM 五人首度合體來台演出的重要起點。
+          </p>
+          <div class="spot-detail-panel">
+            <div class="spot-detail-row"><strong>地址：</strong>台北市松山區南京東路四段 2 號</div>
+            <div class="spot-detail-row"><strong>交通：</strong>台北捷運松山新店線「台北小巨蛋站」2 號出口直達</div>
+            <div class="spot-detail-row"><strong>踩點建議：</strong>小巨蛋外牆天幕與廣場很適合拿 FIMBONG 手燈拍認證照，搭兩站捷運即可前往饒河夜市。</div>
+          </div>
+          <div class="spot-actions-bar">
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-toggle-detail" aria-expanded="false">交通與攻略 ▼</button>
+              <button type="button" class="btn-save-spot">＋ 加入行程</button>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=台北小巨蛋" target="_blank" rel="noopener noreferrer" class="map-ext-link">Google 地圖 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 林口體育館 -->
+      <article class="spot-card" data-id="spot-linkou" data-title="林口體育館（國體大綜合體育館）" data-address="桃園市龜山區文化一路 250 號（機捷 A7 體育大學站）" data-region="taoyuan" data-category="stage">
+        <div class="spot-photo-box photo-slot frame-portrait">
+          <div class="spot-badges-overlay">
+            <span class="spot-badge-city">桃園／林口</span>
+            <span class="spot-badge-cat">演出聖地</span>
+          </div>
+          <img src="images/spot_linkou.jpg" alt="林口體育館" loading="lazy" decoding="async">
+        </div>
+        <div class="spot-card-body">
+          <div class="font-mono-meta" style="color: var(--accent-primary);">2025.07 &amp; 2026.11 // 二度台北巡演專場</div>
+          <h2 class="font-display fs-3 mb-1">林口體育館 · NTSU ARENA</h2>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            先後於 2025.07.19–20《EASY CRAZY HOT》與 2026.11.14–15《PUREFLOW》兩度在此舉辦台北專場巡演，寫下四場滿滿 FEARLESS BLUE 燈海回憶。
+          </p>
+          <div class="spot-detail-panel">
+            <div class="spot-detail-row"><strong>地址：</strong>桃園市龜山區文化一路 250 號（國立體育大學內）</div>
+            <div class="spot-detail-row"><strong>交通：</strong>桃園機場捷運「A7 體育大學站」出站步行約 15–20 分鐘（演出日通常設有接駁車）</div>
+            <div class="spot-detail-row"><strong>踩點建議：</strong>散場人潮集中於機捷 A7 站，建議提早儲值悠遊卡並預留回程緩衝時間。</div>
+          </div>
+          <div class="spot-actions-bar">
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-toggle-detail" aria-expanded="false">交通與攻略 ▼</button>
+              <button type="button" class="btn-save-spot">＋ 加入行程</button>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=國立體育大學綜合體育館" target="_blank" rel="noopener noreferrer" class="map-ext-link">Google 地圖 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 高雄國家體育場 -->
+      <article class="spot-card" data-id="spot-kaohsiung" data-title="高雄國家體育場（世運主場館）" data-address="高雄市左營區世運大道 100 號（高捷 R17 世運站）" data-region="kaohsiung" data-category="stage">
+        <div class="spot-photo-box photo-slot">
+          <div class="spot-badges-overlay">
+            <span class="spot-badge-city">高雄</span>
+            <span class="spot-badge-cat">演出聖地</span>
+          </div>
+          <img src="images/spot_kaohsiung.jpg" alt="高雄國家體育場世運主場館" loading="lazy" decoding="async">
+        </div>
+        <div class="spot-card-body">
+          <div class="font-mono-meta" style="color: var(--accent-primary);">2025.12.06 // AAA 2025 十週年舞台</div>
+          <h2 class="font-display fs-3 mb-1">高雄國家體育場 · 世運主場館</h2>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            2025 年 12 月 6 日第 10 屆亞洲明星盛典（AAA 2025）舉辦地，LE SSERAFIM 首度南下高雄，於萬人露天場館帶來搖滾改編版《HOT》等炸裂舞台。
+          </p>
+          <div class="spot-detail-panel">
+            <div class="spot-detail-row"><strong>地址：</strong>高雄市左營區世運大道 100 號</div>
+            <div class="spot-detail-row"><strong>交通：</strong>高雄捷運紅線「世運站（R17）」1 號出口步行約 10 分鐘（距高鐵左營站僅 1 站）</div>
+            <div class="spot-detail-row"><strong>踩點建議：</strong>建築外型辨識度極高，白天採光佳很適合拍認證照，傍晚可順遊瑞豐夜市。</div>
+          </div>
+          <div class="spot-actions-bar">
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-toggle-detail" aria-expanded="false">交通與攻略 ▼</button>
+              <button type="button" class="btn-save-spot">＋ 加入行程</button>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=高雄國家體育場" target="_blank" rel="noopener noreferrer" class="map-ext-link">Google 地圖 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. 信義商圈 × 臺北大巨蛋軸線 -->
+      <article class="spot-card" data-id="spot-xinyi" data-title="信義商圈 × 臺北大巨蛋軸線" data-address="台北市信義區松壽路／忠孝東路四段 515 號（捷運市政府站／國父紀念館站）" data-region="taipei" data-category="hangout">
+        <div class="spot-photo-box photo-slot">
+          <div class="spot-badges-overlay">
+            <span class="spot-badge-city">台北</span>
+            <span class="spot-badge-cat">足跡＆追星圈</span>
+          </div>
+          <img src="images/spot_xinyi.jpg" alt="台北信義商圈與大巨蛋周邊" loading="lazy" decoding="async">
+        </div>
+        <div class="spot-card-body">
+          <div class="font-mono-meta" style="color: var(--accent-primary);">2026.01.10 GDA // 臺北大巨蛋 × 信義區</div>
+          <h2 class="font-display fs-3 mb-1">信義商圈 × 臺北大巨蛋</h2>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            緊鄰 2026 年 1 月 10 日第 40 屆金唱片獎場館「臺北大巨蛋」與北捷國父紀念館站限定應援點，亦是快閃店與台北 101 認證照首選商圈。
+          </p>
+          <div class="spot-detail-panel">
+            <div class="spot-detail-row"><strong>位置：</strong>台北市信義區香堤大道周邊／忠孝東路四段臺北大巨蛋</div>
+            <div class="spot-detail-row"><strong>交通：</strong>台北捷運板南線「國父紀念館站」5 號出口（大巨蛋）或「市政府站」3 號出口</div>
+            <div class="spot-detail-row"><strong>踩點建議：</strong>從大巨蛋步行或搭一站捷運即可到香堤大道，黃昏藍調時刻帶手燈與 101 合照效果極佳。</div>
+          </div>
+          <div class="spot-actions-bar">
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-toggle-detail" aria-expanded="false">交通與攻略 ▼</button>
+              <button type="button" class="btn-save-spot">＋ 加入行程</button>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=臺北大巨蛋" target="_blank" rel="noopener noreferrer" class="map-ext-link">Google 地圖 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. 西門町＆中山商圈 -->
+      <article class="spot-card" data-id="spot-ximen" data-title="西門町＆中山商圈（含 Tart Club 蛋塔）" data-address="台北市萬華區西門徒步區／中山站周邊（捷運西門站 6 號出口／中山站）" data-region="taipei" data-category="hangout">
+        <div class="spot-photo-box photo-slot">
+          <div class="spot-badges-overlay">
+            <span class="spot-badge-city">台北</span>
+            <span class="spot-badge-cat">足跡＆追星圈</span>
+          </div>
+          <img src="images/spot_ximen.jpg" alt="西門町與中山商圈" loading="lazy" decoding="async">
+        </div>
+        <div class="spot-card-body">
+          <div class="font-mono-meta" style="color: var(--accent-primary);">MEMBER SPOTS // 蛋塔朝聖 × 生日應援咖</div>
+          <h2 class="font-display fs-3 mb-1">西門町＆中山追星生活圈</h2>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            許允眞大推的中山區「Tart Club 蛋塔俱樂部」與采源、允眞西門町小吃足跡皆在此圈；同時也是台灣 FEARNOT 辦成員生咖與逛唱片行的核心聚落。
+          </p>
+          <div class="spot-detail-panel">
+            <div class="spot-detail-row"><strong>位置：</strong>台北市中山站周邊（Tart Club、赤峰街生咖）與西門徒步區（唱片行、小吃）</div>
+            <div class="spot-detail-row"><strong>交通：</strong>台北捷運「中山站」或「西門站」（兩站僅隔兩站捷運，可半日串聯）</div>
+            <div class="spot-detail-row"><strong>踩點建議：</strong>每逢 3 月（咲良）、5 月（週年）、8 月（采源、一葉）、10 月（允眞）、11 月（恩採）常有豐富生咖應援！</div>
+          </div>
+          <div class="spot-actions-bar">
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-toggle-detail" aria-expanded="false">交通與攻略 ▼</button>
+              <button type="button" class="btn-save-spot">＋ 加入行程</button>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=中山站+西門町" target="_blank" rel="noopener noreferrer" class="map-ext-link">Google 地圖 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. 饒河街觀光夜市 -->
+      <article class="spot-card" data-id="spot-raohe" data-title="饒河街觀光夜市" data-address="台北市松山區饒河街（捷運松山站 5 號出口）" data-region="taipei" data-category="food">
+        <div class="spot-photo-box photo-slot">
+          <div class="spot-badges-overlay">
+            <span class="spot-badge-city">台北</span>
+            <span class="spot-badge-cat">看控美食</span>
+          </div>
+          <img src="images/spot_raohe.jpg" alt="饒河街觀光夜市" loading="lazy" decoding="async">
+        </div>
+        <div class="spot-card-body">
+          <div class="font-mono-meta" style="color: var(--accent-primary);">NIGHT MARKET // 小巨蛋散場宵夜</div>
+          <h2 class="font-display fs-3 mb-1">饒河街觀光夜市 · RAOHE</h2>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            距離台北小巨蛋僅兩站捷運，胡椒餅、藥燉排骨與珍奶一次吃遍，是非常順路的看控散場宵夜行程（若要走采源＆允眞同款夜市則可選上方寧夏夜市）。
+          </p>
+          <div class="spot-detail-panel">
+            <div class="spot-detail-row"><strong>地址：</strong>台北市松山區饒河街</div>
+            <div class="spot-detail-row"><strong>交通：</strong>台北捷運松山新店線「松山站」5 號出口步行 2 分鐘</div>
+            <div class="spot-detail-row"><strong>踩點建議：</strong>從慈祐宮牌樓入口進場呈單一直線動線，逛起來最輕鬆。</div>
+          </div>
+          <div class="spot-actions-bar">
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-toggle-detail" aria-expanded="false">交通與攻略 ▼</button>
+              <button type="button" class="btn-save-spot">＋ 加入行程</button>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=饒河街觀光夜市" target="_blank" rel="noopener noreferrer" class="map-ext-link">Google 地圖 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. 鼎泰豐 台北 101 店 -->
+      <article class="spot-card" data-id="spot-dintaifung" data-title="鼎泰豐（台北 101 店）" data-address="台北市信義區市府路 45 號 B1（捷運台北101/世貿站 4 號出口）" data-region="taipei" data-category="food">
+        <div class="spot-photo-box photo-slot">
+          <div class="spot-badges-overlay">
+            <span class="spot-badge-city">台北</span>
+            <span class="spot-badge-cat">看控美食</span>
+          </div>
+          <img src="images/spot_dintaifung.jpg" alt="鼎泰豐小籠包" loading="lazy" decoding="async">
+        </div>
+        <div class="spot-card-body">
+          <div class="font-mono-meta" style="color: var(--accent-primary);">CLASSIC TAIWAN FOOD // 粉絲聚餐首選</div>
+          <h2 class="font-display fs-3 mb-1">鼎泰豐 · 台北 101 店</h2>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            位於台北 101 B1，鄰近大巨蛋與信義商圈；皮薄多汁的小籠包與排骨蛋炒飯，是來自外縣市或海外的 FEARNOT 看控前後聚餐慶功的經典台味選擇。
+          </p>
+          <div class="spot-detail-panel">
+            <div class="spot-detail-row"><strong>地址：</strong>台北市信義區市府路 45 號 B1（台北 101 購物中心）</div>
+            <div class="spot-detail-row"><strong>交通：</strong>台北捷運淡水信義線「台北101/世貿站」4 號出口直達</div>
+            <div class="spot-detail-row"><strong>踩點建議：</strong>假日候位人潮多，建議先至現場抽號碼牌，等待時可先逛信義商圈。</div>
+          </div>
+          <div class="spot-actions-bar">
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-toggle-detail" aria-expanded="false">交通與攻略 ▼</button>
+              <button type="button" class="btn-save-spot">＋ 加入行程</button>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=鼎泰豐+台北101店" target="_blank" rel="noopener noreferrer" class="map-ext-link">Google 地圖 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. 華泰名品城 -->
+      <article class="spot-card" data-id="spot-gloria" data-title="華泰名品城（高鐵桃園站）" data-address="桃園市中壢區春德路 189 號（高鐵桃園站／機捷 A18）" data-region="taoyuan" data-category="hangout">
+        <div class="spot-photo-box photo-slot">
+          <div class="spot-badges-overlay">
+            <span class="spot-badge-city">桃園／林口</span>
+            <span class="spot-badge-cat">足跡＆追星圈</span>
+          </div>
+          <img src="images/spot_gloria.jpg" alt="華泰名品城與高鐵桃園站" loading="lazy" decoding="async">
+        </div>
+        <div class="spot-card-body">
+          <div class="font-mono-meta" style="color: var(--accent-primary);">CONCERT HUB // 林口看控中繼站</div>
+          <h2 class="font-display fs-3 mb-1">華泰名品城 · 高鐵桃園站</h2>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            中南部 FEARNOT 搭高鐵北上前往林口體育館看專場的最佳中繼點！可先寄放行李、補充體力並與同好面交應援物，再搭機捷直達 A7 站。
+          </p>
+          <div class="spot-detail-panel">
+            <div class="spot-detail-row"><strong>地址：</strong>桃園市中壢區春德路 189 號</div>
+            <div class="spot-detail-row"><strong>交通：</strong>高鐵桃園站 6 號出口／桃園機場捷運「A18 高鐵桃園站」步行直達</div>
+            <div class="spot-detail-row"><strong>踩點建議：</strong>高鐵站內設有多組置物櫃，輕裝搭機捷前往林口體育館最省力。</div>
+          </div>
+          <div class="spot-actions-bar">
+            <div class="d-flex gap-2">
+              <button type="button" class="btn-toggle-detail" aria-expanded="false">交通與攻略 ▼</button>
+              <button type="button" class="btn-save-spot">＋ 加入行程</button>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=華泰名品城" target="_blank" rel="noopener noreferrer" class="map-ext-link">Google 地圖 ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <div id="emptySpotAlert" class="p-5 text-center border rounded mt-4" style="display:none; border-color: var(--border-soft) !important; background: var(--bg-card);">
+      <div class="fw-bold mb-1">找不到符合條件的地點</div>
+      <p class="small mb-3" style="color: var(--text-muted);">試著切換其他地區或清除搜尋關鍵字。</p>
+      <button type="button" class="btn btn-editorial-solid py-2 px-4" id="resetFiltersBtn">重設篩選</button>
+    </div>
+
+    <!-- 4. 追星踩點常見問題 -->
+    <section id="faq-section" class="mt-5 pt-3">
+      <div class="mb-4">
+        <div class="font-mono-meta" style="color: var(--accent-primary);">FAQ</div>
+        <h2 class="font-display display-5 mb-0">台灣追星與踩點小提醒</h2>
+      </div>
+
+      <div id="faqAccordion">
+        <div class="faq-item is-open">
+          <button type="button" class="faq-question" aria-expanded="true">
+            <span>Q1. 前往林口體育館看專場，散場交通要注意什麼？</span>
+            <span class="faq-arrow" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-answer" style="display: block;">
+            散場時機捷 A7 體育大學站會進行人潮分流，建議進場前先儲值足夠悠遊卡車資，或與同好預約共乘往返台北／桃園市區，避免趕末班車太匆忙。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Q2. 到成員造訪過的咖啡廳或餐廳拍照打卡，有什麼禮儀？</span>
+            <span class="faq-arrow" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-answer">
+            拿小卡或手燈拍認證照時請避免影響其他客人用餐與動線、不隨意移動店內擺設，也請尊重店家低消與店貓休息空間，一起守護台灣 FEARNOT 的好形象。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Q3. 什麼時候最容易遇到台灣 FEARNOT 辦的生日應援咖啡廳？</span>
+            <span class="faq-arrow" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-answer">
+            可鎖定成員生日月與紀念日：<strong>3 月（宮脇咲良 3/19）</strong>、<strong>5 月（出道週年 5/2）</strong>、<strong>8 月（金采源 8/1、FEARNOT 命名日 8/8、中村一葉 8/9）</strong>、<strong>10 月（許允眞 10/8）</strong>與<strong>11 月（洪恩採 11/10）</strong>，中山與西門周邊最常有主題生咖活動。
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 簡約粉絲站頁尾 -->
+  <footer class="editorial-footer py-5 mt-4">
+    <div class="container">
+      <div class="row gy-4 align-items-start">
+        <div class="col-lg-4">
+          <div class="font-display fs-4">LE SSERAFIM · FEARNOT TAIWAN</div>
+          <p class="small mt-2 mb-0" style="color: var(--text-muted);">
+            非官方粉絲自製應援網站，所有藝人肖像與音樂著作權均歸 SOURCE MUSIC / HYBE 所有。
+          </p>
+        </div>
+        <div class="col-lg-4">
+          <div class="font-mono-meta fw-bold mb-2" style="color: var(--accent-primary);">站內導覽</div>
+          <ul class="footer-nav-links">
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="members.html">成員介紹</a></li>
+            <li><a href="fanchant.html">歌曲應援</a></li>
+            <li><a href="spots.html">台灣踩點</a></li>
+            <li><a href="worldcup.html">歌曲世界盃</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <div class="font-mono-meta fw-bold mb-2" style="color: var(--accent-primary);">LE SSERAFIM 官方頻道</div>
+          <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+            <a href="https://sourcemusic.com/ko/lesserafim/profile/" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">SOURCE MUSIC</a>
+            <a href="https://www.youtube.com/@LESSERAFIM_official" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">YOUTUBE</a>
+            <a href="https://www.instagram.com/le_sserafim/" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">INSTAGRAM</a>
+            <a href="https://x.com/le_sserafim" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">X</a>
+            <a href="https://weverse.io/lesserafim" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">WEVERSE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+
+  <script>
+    $(function () {
+      let currentRegion = 'all';
+      let currentCategory = 'all';
+      let savedSpotIds = [];
+
+      try {
+        const stored = localStorage.getItem('lsf_saved_spots');
+        if (stored) savedSpotIds = JSON.parse(stored);
+      } catch (e) {}
+
+      function applySpotFilters() {
+        const keyword = $('#spotSearchInput').val().trim().toLowerCase();
+        let visibleCount = 0;
+
+        $('#spotsGrid .spot-card').each(function () {
+          const $card = $(this);
+          const matchRegion = currentRegion === 'all' || $card.data('region') === currentRegion;
+          const matchCategory = currentCategory === 'all' || $card.data('category') === currentCategory;
+          const matchKeyword = !keyword || $card.text().toLowerCase().indexOf(keyword) !== -1;
+
+          if (matchRegion && matchCategory && matchKeyword) {
+            $card.stop(true, true).fadeIn(200);
+            visibleCount++;
+          } else {
+            $card.stop(true, true).hide();
+          }
+        });
+
+        $('#visibleCountText').text(visibleCount);
+        if (visibleCount === 0) $('#emptySpotAlert').stop(true, true).fadeIn(180);
+        else $('#emptySpotAlert').hide();
+      }
+
+      $('#regionFilters').on('click', '.spot-pill-btn', function () {
+        $(this).addClass('active').siblings().removeClass('active');
+        currentRegion = $(this).data('region');
+        applySpotFilters();
+      });
+
+      $('#categoryFilters').on('click', '.spot-pill-btn', function () {
+        $(this).addClass('active').siblings().removeClass('active');
+        currentCategory = $(this).data('category');
+        applySpotFilters();
+      });
+
+      $('#spotSearchInput').on('input', applySpotFilters);
+
+      $('#resetFiltersBtn').on('click', function () {
+        currentRegion = 'all';
+        currentCategory = 'all';
+        $('#spotSearchInput').val('');
+        $('#regionFilters .spot-pill-btn').removeClass('active').first().addClass('active');
+        $('#categoryFilters .spot-pill-btn').removeClass('active').first().addClass('active');
+        applySpotFilters();
+      });
+
+      $('#spotsGrid').on('click', '.btn-toggle-detail', function () {
+        const $btn = $(this);
+        const $panel = $btn.closest('.spot-card').find('.spot-detail-panel');
+        $panel.stop(true, true).slideToggle(220, function () {
+          const isOpen = $(this).is(':visible');
+          $btn.attr('aria-expanded', isOpen ? 'true' : 'false')
+              .text(isOpen ? '收合攻略 ▲' : '交通與攻略 ▼');
+        });
+      });
+
+      $('#expandAllBtn').on('click', function () {
+        $('#spotsGrid .spot-card:visible .spot-detail-panel').stop(true, true).slideDown(220);
+        $('#spotsGrid .spot-card:visible .btn-toggle-detail').attr('aria-expanded', 'true').text('收合攻略 ▲');
+      });
+
+      $('#collapseAllBtn').on('click', function () {
+        $('#spotsGrid .spot-detail-panel').stop(true, true).slideUp(200);
+        $('#spotsGrid .btn-toggle-detail').attr('aria-expanded', 'false').text('交通與攻略 ▼');
+      });
+
+      const routePresets = {
+        'taipei-food': {
+          label: '成員同款美食咖啡日',
+          ids: ['fp-yaboo', 'fp-tartclub', 'fp-ningxia']
+        },
+        'taipei-stage': {
+          label: '台北演出聖地巡禮',
+          ids: ['spot-arena', 'fp-dome', 'spot-xinyi']
+        },
+        'linkou-concert': {
+          label: '林口專場看控動線',
+          ids: ['spot-gloria', 'spot-linkou']
+        }
+      };
+
+      function findSpotEl(id) {
+        return $('[data-id="' + id + '"]').first();
+      }
+
+      function renderItinerary() {
+        const $list = $('#itineraryList');
+        $list.empty();
+        $('#savedCountBadge').text(savedSpotIds.length);
+
+        if (savedSpotIds.length === 0) {
+          $list.append('<span class="small" style="color: var(--text-muted);">點擊卡片上的「＋ 加入行程」，或直接套用上方推薦路線！</span>');
+          $('#clearItineraryBtn, #copyItineraryBtn').hide();
+        } else {
+          $('#clearItineraryBtn, #copyItineraryBtn').show();
+          savedSpotIds.forEach(function (id, index) {
+            const $target = findSpotEl(id);
+            if ($target.length) {
+              const title = $target.data('title');
+              const numLabel = String(index + 1).padStart(2, '0');
+              $list.append(
+                '<span class="itinerary-chip">' +
+                  '<span class="font-mono-meta" style="color: var(--accent-primary);">' + numLabel + '</span>' +
+                  '<span>' + window.lsfEscapeHtml(title) + '</span>' +
+                  '<button type="button" class="itinerary-remove-btn" data-remove-id="' + id + '" aria-label="移除">✕</button>' +
+                '</span>'
+              );
+            }
+          });
+        }
+
+        $('.spot-card, .footprint-card').each(function () {
+          const $card = $(this);
+          const isSaved = savedSpotIds.indexOf($card.data('id')) !== -1;
+          $card.toggleClass('is-saved', isSaved);
+          $card.find('.btn-save-spot').toggleClass('is-active', isSaved).text(isSaved ? '✔ 已在行程' : '＋ 加入行程');
+        });
+
+        try { localStorage.setItem('lsf_saved_spots', JSON.stringify(savedSpotIds)); } catch (e) {}
+      }
+
+      $('#spotsGrid, #footprintGrid').on('click', '.btn-save-spot', function () {
+        const $card = $(this).closest('[data-id]');
+        const id = $card.data('id');
+        const idx = savedSpotIds.indexOf(id);
+        if (idx === -1) {
+          savedSpotIds.push(id);
+          window.lsfToast('✔ 已加入行程：' + $card.data('title'));
+        } else {
+          savedSpotIds.splice(idx, 1);
+        }
+        renderItinerary();
+      });
+
+      $('.route-preset-btn').on('click', function () {
+        const preset = routePresets[$(this).data('route')];
+        if (!preset) return;
+        savedSpotIds = preset.ids.slice();
+        renderItinerary();
+        window.lsfToast('🗺️ 已套用路線：' + preset.label);
+      });
+
+      $('#itineraryList').on('click', '.itinerary-remove-btn', function () {
+        const removeId = $(this).data('remove-id');
+        savedSpotIds = savedSpotIds.filter(id => id !== removeId);
+        renderItinerary();
+      });
+
+      $('#clearItineraryBtn').on('click', function () {
+        savedSpotIds = [];
+        renderItinerary();
+        window.lsfToast('已清空踩點行程表');
+      });
+
+      $('#copyItineraryBtn').on('click', function () {
+        if (savedSpotIds.length === 0) return;
+        const lines = ['【LE SSERAFIM FEARNOT 台灣踩點行程】'];
+        savedSpotIds.forEach(function (id, idx) {
+          const $card = findSpotEl(id);
+          if ($card.length) {
+            lines.push(String(idx + 1).padStart(2, '0') + '. ' + $card.data('title') + ' — ' + $card.data('address'));
+          }
+        });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines.join('\n')).then(() => window.lsfToast('📋 已複製 ' + savedSpotIds.length + ' 處行程！'));
+        }
+      });
+
+      $('#faqAccordion').on('click', '.faq-question', function () {
+        const $item = $(this).closest('.faq-item');
+        const $answer = $item.find('.faq-answer');
+        const wasOpen = $item.hasClass('is-open');
+
+        $('#faqAccordion .faq-item').removeClass('is-open').find('.faq-question').attr('aria-expanded', 'false');
+        $('#faqAccordion .faq-answer').stop(true, true).slideUp(200);
+
+        if (!wasOpen) {
+          $item.addClass('is-open');
+          $(this).attr('aria-expanded', 'true');
+          $answer.stop(true, true).slideDown(220);
+        }
+      });
+
+      renderItinerary();
+    });
+  </script>
+</body>
+</html>

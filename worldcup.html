@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LE SSERAFIM 歌曲世界盃：全 55 首歷年原創曲目單淘汰對決，選出你心中的終極本命神曲並登上 FEARNOT 應援留言牆。">
+  <meta name="theme-color" content="#f8f4ee">
+  <title>歌曲世界盃 | LE SSERAFIM · FEARNOT TAIWAN</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23181411'/%3E%3Ctext x='32' y='41' font-family='Impact,Arial Black,sans-serif' font-size='25' fill='%23ffffff' text-anchor='middle' letter-spacing='1'%3ELSF%3C/text%3E%3C/svg%3E">
+
+  <script>
+    try {
+      var _t = localStorage.getItem('lsf_site_theme');
+      if (_t === 'dark' || _t === 'white') document.documentElement.classList.add('theme-' + _t);
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .tournament-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 1.15rem 1.4rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .mode-pill-btn {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-pill-btn:hover,
+    .mode-pill-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .round-badge {
+      display: inline-block;
+      background: var(--bg-inverse);
+      color: var(--bg-page);
+      border-radius: 4px;
+      font-family: 'Space Mono', 'Noto Sans TC', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+    }
+
+    .bye-info-strip {
+      display: none;
+      margin-top: 0.7rem;
+      padding: 0.5rem 0.85rem;
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: 4px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .wc-progress-frame {
+      height: 10px;
+      border-radius: 5px;
+      background: var(--bg-surface);
+      overflow: hidden;
+      margin-top: 0.8rem;
+    }
+
+    .wc-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-primary);
+      transition: width 0.3s ease;
+    }
+
+    .battle-arena {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .vs-divider {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .vs-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      font-family: 'Anton', sans-serif;
+      font-size: 1.65rem;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .battle-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
+    }
+
+    .battle-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .battle-card.is-picked {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary);
+    }
+
+    .battle-card.is-faded {
+      opacity: 0.35;
+      transform: scale(0.98);
+    }
+
+    .battle-cover-box {
+      aspect-ratio: 1 / 1;
+      max-height: 330px;
+      width: 100%;
+      position: relative;
+    }
+
+    .battle-card:hover .battle-cover-box img {
+      transform: scale(1.04);
+    }
+
+    .side-label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      background: rgba(18, 18, 22, 0.8);
+      color: #ffffff;
+      border-radius: 4px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+    }
+
+    .listen-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      background: rgba(18, 18, 22, 0.8);
+      color: #ffffff;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      text-decoration: none;
+    }
+
+    .listen-pill:hover {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .pick-cta-bar {
+      margin-top: auto;
+      background: var(--bg-surface);
+      padding: 0.72rem 1rem;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .battle-card:hover .pick-cta-bar,
+    .battle-card.is-picked .pick-cta-bar {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .champion-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-hover);
+      overflow: hidden;
+    }
+
+    .champion-topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.85rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .champion-cover {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      max-width: 300px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-card);
+      margin: 0 auto;
+    }
+
+    .bracket-log-list {
+      border-top: 1px solid var(--border-soft);
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+    }
+
+    .bracket-log-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0.48rem 0.4rem;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+    }
+
+    /* 音樂基因時代偏好分析條 */
+    .era-dna-box {
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .era-dna-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    .era-dna-track {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .era-dna-fill {
+      height: 100%;
+      background: var(--accent-primary);
+    }
+
+    .support-form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 1.65rem;
+    }
+
+    .editorial-field {
+      width: 100%;
+      background: var(--bg-page);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.52rem 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .editorial-field:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    .editorial-field option {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .field-error-msg {
+      display: none;
+      color: var(--accent-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .form-feedback-banner {
+      display: none;
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: 4px;
+      padding: 0.8rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .wall-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .wall-filter-btn {
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      cursor: pointer;
+    }
+
+    .wall-filter-btn:hover,
+    .wall-filter-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .wall-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-card);
+      padding: 1rem 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .wall-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg-surface);
+    }
+
+    .wall-del-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .wall-del-btn:hover { color: var(--accent-primary); }
+
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1095;
+      display: none;
+    }
+
+    @media (max-width: 991px) {
+      .battle-arena { grid-template-columns: 1fr; gap: 14px; }
+      .vs-divider { flex-direction: row; padding: 2px 0; }
+      .vs-badge { width: 48px; height: 48px; font-size: 1.35rem; }
+      .battle-cover-box { max-height: 270px; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-to-content">跳至歌曲世界盃</a>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- 簡約 5 頁導覽列 -->
+  <nav class="navbar navbar-expand-lg navbar-editorial sticky-top" aria-label="主導覽列">
+    <div class="container">
+      <a class="brand-masthead" href="index.html">
+        <span class="font-display fs-3">LE SSERAFIM</span>
+        <span class="brand-pill">FEARNOT</span>
+      </a>
+
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="展開選單">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="members.html">成員介紹</a></li>
+          <li class="nav-item"><a class="nav-link" href="fanchant.html">歌曲應援</a></li>
+          <li class="nav-item"><a class="nav-link" href="spots.html">台灣踩點</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="worldcup.html">歌曲世界盃</a></li>
+        </ul>
+
+        <div class="theme-switcher mt-2 mt-lg-0" role="group" aria-label="切換網站色調">
+          <button type="button" class="theme-btn active" aria-pressed="true" onclick="setSiteTheme('warm', this)">暖陽</button>
+          <button type="button" class="theme-btn" aria-pressed="false" onclick="setSiteTheme('dark', this)">深夜</button>
+          <button type="button" class="theme-btn" aria-pressed="false" onclick="setSiteTheme('white', this)">純白</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 頁首 -->
+  <header class="page-header-band">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+          <div class="font-mono-meta" style="color: var(--accent-primary);">ALL 55 ORIGINAL TRACKS</div>
+          <h1 class="font-display display-4 mb-1">LE SSERAFIM 歌曲世界盃</h1>
+          <p class="small mb-0" style="color: var(--text-muted);">
+            收錄出道至今全部 55 首原創曲目！點選卡片（或用鍵盤 <span class="kbd-hint">←</span> <span class="kbd-hint">→</span>、<span class="kbd-hint">Z</span> 悔棋）選出你的終極本命神曲。
+          </p>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="mode-pill-btn active" data-mode="55" onclick="startTournament('55')">全 55 首</button>
+          <button type="button" class="mode-pill-btn" data-mode="32" onclick="startTournament('32')">32 強</button>
+          <button type="button" class="mode-pill-btn" data-mode="16" onclick="startTournament('16')">16 強</button>
+          <button type="button" class="mode-pill-btn" data-mode="8" onclick="startTournament('8')">8 強快戰</button>
+          <button type="button" class="mode-pill-btn" data-mode="titles" onclick="startTournament('titles')">主打歌對決</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container py-5">
+
+    <!-- 1. 賽程進度列 -->
+    <section id="tournament-section" class="tournament-bar">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="round-badge" id="roundLabel">資格賽</span>
+          <span class="small fw-bold" id="matchCounter" style="color: var(--accent-primary);">第 1 場</span>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="small me-2" id="progressPercentText" style="color: var(--text-muted);">總進度 0%</span>
+          <button type="button" class="album-arrow-btn py-1 px-3" id="undoBtn" disabled>↩ 回到上一場</button>
+          <button type="button" class="album-arrow-btn py-1 px-3" id="restartBtn">↻ 重新洗牌</button>
+        </div>
+      </div>
+
+      <div class="bye-info-strip" id="byeInfoStrip"></div>
+
+      <div class="wc-progress-frame">
+        <div class="wc-progress-fill" id="wcProgressFill"></div>
+      </div>
+    </section>
+
+    <!-- 2. 對決舞台 -->
+    <section id="battleSection" class="mb-5">
+      <div class="battle-arena">
+        <article class="battle-card" id="cardLeft" role="button" tabindex="0" aria-label="選擇左側歌曲">
+          <div class="battle-cover-box photo-slot" id="coverLeft"></div>
+          <div class="p-4 flex-grow-1 d-flex flex-column">
+            <div class="small fw-bold mb-1" id="metaLeft" style="color: var(--accent-primary);"></div>
+            <h2 class="font-display fs-3 mb-2" id="titleLeft"></h2>
+            <p class="small mb-0" id="descLeft" style="color: var(--text-muted);"></p>
+          </div>
+          <div class="pick-cta-bar">選擇這首歌晉級 →</div>
+        </article>
+
+        <div class="vs-divider">
+          <div class="vs-badge">VS</div>
+        </div>
+
+        <article class="battle-card" id="cardRight" role="button" tabindex="0" aria-label="選擇右側歌曲">
+          <div class="battle-cover-box photo-slot" id="coverRight"></div>
+          <div class="p-4 flex-grow-1 d-flex flex-column">
+            <div class="small fw-bold mb-1" id="metaRight" style="color: var(--accent-primary);"></div>
+            <h2 class="font-display fs-3 mb-2" id="titleRight"></h2>
+            <p class="small mb-0" id="descRight" style="color: var(--text-muted);"></p>
+          </div>
+          <div class="pick-cta-bar">← 選擇這首歌晉級</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 冠軍頒獎台 -->
+    <section id="championSection" class="champion-panel mb-5">
+      <div class="champion-topbar">
+        <span class="font-mono-meta fw-bold">FINAL RESULT // 冠軍誕生</span>
+        <span class="font-mono-meta" id="championModeTag"></span>
+      </div>
+
+      <div class="p-4 p-lg-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5 text-center">
+            <div class="champion-cover photo-slot" id="championCoverSlot"></div>
+          </div>
+          <div class="col-lg-7">
+            <div class="small fw-bold mb-1" style="color: var(--accent-primary);">🏆 你的終極本命神曲</div>
+            <h2 class="font-display display-4 mb-1" id="championTitle"></h2>
+            <div class="font-serif-italic fs-4 mb-3" id="championAlbum" style="color: var(--accent-secondary);"></div>
+            <p class="mb-3" id="championDesc"></p>
+
+            <div class="p-3 mb-3 rounded" style="background: var(--bg-surface);">
+              <span class="small" style="color: var(--text-muted);">決賽亞軍：</span>
+              <strong id="runnerUpTitle"></strong>
+            </div>
+
+            <!-- 本次對決音樂基因分析 -->
+            <div class="era-dna-box" id="eraDnaBox">
+              <div class="small fw-bold mb-1" style="color: var(--accent-primary);">🧬 你的本次 LE SSERAFIM 音樂偏好（勝場占比 Top 3 時代）</div>
+              <div id="eraDnaList"></div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#supportFormSection" class="btn btn-editorial-solid">登記本命到留言牆 ↓</a>
+              <button type="button" class="album-arrow-btn px-3 py-2" id="downloadPosterBtn">🖼️ 下載冠軍海報 (.png)</button>
+              <button type="button" class="album-arrow-btn px-3 py-2" id="copyResultBtn">📋 複製戰報</button>
+              <button type="button" class="album-arrow-btn px-3 py-2" id="playAgainBtn">↻ 再玩一次</button>
+            </div>
+
+            <div class="bracket-log-list">
+              <div class="small fw-bold mb-2" style="color: var(--accent-primary);">本次奪冠對戰紀錄</div>
+              <div id="championLogContainer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 本命登記與應援留言牆 -->
+    <section id="supportFormSection" class="pt-4">
+      <div class="mb-4">
+        <div class="font-mono-meta" style="color: var(--accent-primary);">FEARNOT MESSAGE WALL</div>
+        <h2 class="font-display display-5 mb-1">本命神曲登記 × FEARNOT 留言牆</h2>
+        <p class="small mb-0" style="color: var(--text-muted);">
+          完成世界盃後冠軍曲會自動填入表單，寫下你想對 LE SSERAFIM 說的話吧！
+        </p>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+          <div class="support-form-card">
+            <div id="formSuccessBanner" class="form-feedback-banner"></div>
+
+            <form id="fearnotForm" novalidate>
+              <div class="mb-3">
+                <label for="fanNickname" class="small fw-bold d-block mb-1">粉絲暱稱 *</label>
+                <input type="text" id="fanNickname" class="editorial-field" maxlength="20" placeholder="例如：桃園小咲良">
+                <div class="field-error-msg" id="errNickname">請輸入 2 至 20 字的暱稱。</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="fanBias" class="small fw-bold d-block mb-1">應援本命成員</label>
+                <select id="fanBias" class="editorial-field">
+                  <option value="OT5 團粉全愛">OT5 團粉全愛（五人都愛）</option>
+                  <option value="金采源 KIM CHAEWON">金采源 KIM CHAEWON</option>
+                  <option value="宮脇咲良 SAKURA">宮脇咲良 SAKURA</option>
+                  <option value="許允眞 HUH YUNJIN">許允眞 HUH YUNJIN</option>
+                  <option value="中村一葉 KAZUHA">中村一葉 KAZUHA</option>
+                  <option value="洪恩採 HONG EUNCHAE">洪恩採 HONG EUNCHAE</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="favSongInput" class="small fw-bold d-block mb-1">終極本命神曲 *</label>
+                <input type="text" id="favSongInput" class="editorial-field" placeholder="完成上方世界盃將自動填入，也可手動輸入">
+                <div class="field-error-msg" id="errFavSong">請輸入你的本命歌曲名稱。</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="fanMessage" class="small fw-bold d-block mb-1">應援宣言 *</label>
+                <textarea id="fanMessage" rows="3" class="editorial-field" maxlength="140" placeholder="寫下喜歡這首歌的原因或給成員的祝福（至少 6 字）..."></textarea>
+                <div class="d-flex justify-content-between align-items-center mt-1">
+                  <div class="field-error-msg mt-0" id="errMessage">請輸入至少 6 個字。</div>
+                  <span class="small ms-auto" id="msgCharCount" style="color: var(--text-muted);">0 / 140</span>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="d-flex align-items-center gap-2 small fw-bold" style="cursor:pointer;">
+                  <input type="checkbox" id="concertReadyCheck" style="accent-color: var(--accent-primary);">
+                  我已準備好下次來台演唱會搶票進場！
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-editorial-solid w-100 py-2">送出應援宣言</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="p-3 mb-4 rounded border" style="border-color: var(--border-soft) !important; background: var(--bg-card); box-shadow: var(--shadow-card);">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-bold" style="color: var(--accent-primary);">你的世界盃冠軍紀錄</span>
+              <button type="button" class="btn btn-sm p-0 border-0 small" id="clearStatsBtn" style="color: var(--text-muted); text-decoration: underline;">
+                清除紀錄
+              </button>
+            </div>
+            <div id="championStatsList"></div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <div class="small fw-bold">FEARNOT 應援留言牆</div>
+            <span class="small" id="wallCountLabel" style="color: var(--text-muted);">共 0 則</span>
+          </div>
+
+          <div class="wall-filter-bar" id="wallFilterBar" role="group" aria-label="依本命篩選">
+            <button type="button" class="wall-filter-btn active" data-bias="ALL">全部</button>
+            <button type="button" class="wall-filter-btn" data-bias="OT5">OT5</button>
+            <button type="button" class="wall-filter-btn" data-bias="金采源">金采源</button>
+            <button type="button" class="wall-filter-btn" data-bias="宮脇咲良">宮脇咲良</button>
+            <button type="button" class="wall-filter-btn" data-bias="許允眞">許允眞</button>
+            <button type="button" class="wall-filter-btn" data-bias="中村一葉">中村一葉</button>
+            <button type="button" class="wall-filter-btn" data-bias="洪恩採">洪恩採</button>
+          </div>
+
+          <div id="messageWallList"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 簡約粉絲站頁尾 -->
+  <footer class="editorial-footer py-5 mt-4">
+    <div class="container">
+      <div class="row gy-4 align-items-start">
+        <div class="col-lg-4">
+          <div class="font-display fs-4">LE SSERAFIM · FEARNOT TAIWAN</div>
+          <p class="small mt-2 mb-0" style="color: var(--text-muted);">
+            非官方粉絲自製應援網站，所有藝人肖像與音樂著作權均歸 SOURCE MUSIC / HYBE 所有。
+          </p>
+        </div>
+        <div class="col-lg-4">
+          <div class="font-mono-meta fw-bold mb-2" style="color: var(--accent-primary);">站內導覽</div>
+          <ul class="footer-nav-links">
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="members.html">成員介紹</a></li>
+            <li><a href="fanchant.html">歌曲應援</a></li>
+            <li><a href="spots.html">台灣踩點</a></li>
+            <li><a href="worldcup.html">歌曲世界盃</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <div class="font-mono-meta fw-bold mb-2" style="color: var(--accent-primary);">LE SSERAFIM 官方頻道</div>
+          <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+            <a href="https://sourcemusic.com/ko/lesserafim/profile/" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">SOURCE MUSIC</a>
+            <a href="https://www.youtube.com/@LESSERAFIM_official" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">YOUTUBE</a>
+            <a href="https://www.instagram.com/le_sserafim/" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">INSTAGRAM</a>
+            <a href="https://x.com/le_sserafim" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">X</a>
+            <a href="https://weverse.io/lesserafim" target="_blank" rel="noopener noreferrer" class="footer-sns-pill">WEVERSE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+
+  <script>
+    (function () {
+      const worldCupSongs = window.LSF_DATA.allTracks;
+      const esc = window.lsfEscapeHtml;
+
+      let tournamentMode = String(worldCupSongs.length);
+      let tournamentCount = worldCupSongs.length;
+      let isPlayInRound = false;
+      let currentRoundSongs = [];
+      let pendingByeSongs = [];
+      let byeSeedIds = new Set();
+      let nextRoundWinners = [];
+      let matchIndex = 0;
+      let completedMatches = 0;
+      let totalMatches = worldCupSongs.length - 1;
+      let matchHistory = [];
+      let undoStack = [];
+      let isTransitioning = false;
+      let isFinished = false;
+      let lastChampion = null;
+      let lastRunnerUp = null;
+      let wallBiasFilter = 'ALL';
+      let confirmClearStats = false;
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function getRoundLabel() {
+        if (isPlayInRound) {
+          const targetPow = Math.pow(2, Math.floor(Math.log2(tournamentCount)));
+          return `資格賽（${tournamentCount} 進 ${targetPow}）`;
+        }
+        const count = currentRoundSongs.length;
+        if (count === 32) return '32 強賽';
+        if (count === 16) return '16 強賽';
+        if (count === 8) return '8 強賽';
+        if (count === 4) return '4 強準決賽';
+        if (count === 2) return '🏆 冠軍總決賽';
+        return '對決中';
+      }
+
+      function updateUndoBtn() {
+        document.getElementById('undoBtn').disabled = undoStack.length === 0 || isFinished;
+      }
+
+      window.startTournament = function (mode) {
+        tournamentMode = String(mode || tournamentMode);
+        document.querySelectorAll('.mode-pill-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === tournamentMode);
+        });
+
+        let pool;
+        if (tournamentMode === 'titles') {
+          pool = shuffleArray(worldCupSongs.filter(s => s.isTitle));
+        } else {
+          const size = Math.min(Number(tournamentMode) || worldCupSongs.length, worldCupSongs.length);
+          pool = shuffleArray(worldCupSongs).slice(0, size);
+        }
+
+        const n = pool.length;
+        tournamentCount = n;
+        nextRoundWinners = [];
+        matchIndex = 0;
+        completedMatches = 0;
+        totalMatches = n - 1;
+        matchHistory = [];
+        undoStack = [];
+        byeSeedIds = new Set();
+        isTransitioning = false;
+        isFinished = false;
+
+        const lowerPow2 = Math.pow(2, Math.floor(Math.log2(n)));
+        if (n > lowerPow2) {
+          isPlayInRound = true;
+          const playInMatches = n - lowerPow2;
+          currentRoundSongs = pool.slice(0, playInMatches * 2);
+          pendingByeSongs = pool.slice(playInMatches * 2);
+          pendingByeSongs.forEach(s => byeSeedIds.add(s.id));
+        } else {
+          isPlayInRound = false;
+          currentRoundSongs = pool;
+          pendingByeSongs = [];
+        }
+
+        document.getElementById('championSection').style.display = 'none';
+        document.getElementById('battleSection').style.display = 'block';
+
+        updateUndoBtn();
+        renderCurrentMatch();
+      };
+
+      function renderCurrentMatch() {
+        const leftSong = currentRoundSongs[matchIndex * 2];
+        const rightSong = currentRoundSongs[matchIndex * 2 + 1];
+        const matchesInThisRound = currentRoundSongs.length / 2;
+
+        document.getElementById('roundLabel').textContent = getRoundLabel();
+        document.getElementById('matchCounter').textContent =
+          (!isPlayInRound && matchesInThisRound === 1) ? '最終決戰' : `第 ${matchIndex + 1} / ${matchesInThisRound} 場`;
+
+        const byeStrip = document.getElementById('byeInfoStrip');
+        if (isPlayInRound) {
+          const targetPow = Math.pow(2, Math.floor(Math.log2(tournamentCount)));
+          const playInMatches = tournamentCount - targetPow;
+          byeStrip.innerHTML = `💡 本輪由 ${playInMatches * 2} 首曲目進行 ${playInMatches} 場資格賽，其餘 <strong>${pendingByeSongs.length} 首種子輪空</strong>直通 ${targetPow} 強！`;
+          byeStrip.style.display = 'block';
+        } else {
+          byeStrip.style.display = 'none';
+        }
+
+        const pct = Math.round((completedMatches / totalMatches) * 100);
+        document.getElementById('progressPercentText').textContent = `總進度 ${completedMatches} / ${totalMatches} 場（${pct}%）`;
+        document.getElementById('wcProgressFill').style.width = pct + '%';
+
+        fillBattleCard('Left', 'A', leftSong);
+        fillBattleCard('Right', 'B', rightSong);
+
+        document.getElementById('cardLeft').classList.remove('is-picked', 'is-faded');
+        document.getElementById('cardRight').classList.remove('is-picked', 'is-faded');
+      }
+
+      function fillBattleCard(side, badgeText, song) {
+        const ytUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent('LE SSERAFIM ' + song.title);
+        document.getElementById('cover' + side).innerHTML = `
+          <span class="side-label">${badgeText}</span>
+          <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="listen-pill" onclick="event.stopPropagation()">▶ 試聽 ↗</a>
+          <img src="${song.cover}" alt="${esc(song.title)}" decoding="async">
+        `;
+        document.getElementById('meta' + side).textContent = `${song.album} · ${song.year}`;
+        document.getElementById('title' + side).textContent = song.title;
+        document.getElementById('desc' + side).textContent = song.desc;
+      }
+
+      function chooseWinner(side) {
+        if (isTransitioning || isFinished) return;
+        isTransitioning = true;
+
+        undoStack.push({
+          isPlayInRound,
+          currentRoundSongs: currentRoundSongs.slice(),
+          pendingByeSongs: pendingByeSongs.slice(),
+          nextRoundWinners: nextRoundWinners.slice(),
+          matchIndex,
+          completedMatches,
+          matchHistoryLen: matchHistory.length
+        });
+
+        const leftSong = currentRoundSongs[matchIndex * 2];
+        const rightSong = currentRoundSongs[matchIndex * 2 + 1];
+        const winner = side === 'left' ? leftSong : rightSong;
+        const loser = side === 'left' ? rightSong : leftSong;
+
+        document.getElementById(side === 'left' ? 'cardLeft' : 'cardRight').classList.add('is-picked');
+        document.getElementById(side === 'left' ? 'cardRight' : 'cardLeft').classList.add('is-faded');
+
+        matchHistory.push({ round: getRoundLabel(), winnerId: winner.id, winnerAlbum: winner.album, winner: winner.title, loser: loser.title });
+        nextRoundWinners.push(winner);
+        completedMatches++;
+
+        setTimeout(function () {
+          const matchesInThisRound = currentRoundSongs.length / 2;
+          if (matchIndex + 1 < matchesInThisRound) {
+            matchIndex++;
+            isTransitioning = false;
+            updateUndoBtn();
+            renderCurrentMatch();
+          } else if (isPlayInRound) {
+            currentRoundSongs = shuffleArray(nextRoundWinners.concat(pendingByeSongs));
+            pendingByeSongs = [];
+            nextRoundWinners = [];
+            isPlayInRound = false;
+            matchIndex = 0;
+            isTransitioning = false;
+            updateUndoBtn();
+            renderCurrentMatch();
+          } else if (nextRoundWinners.length === 1) {
+            isTransitioning = false;
+            isFinished = true;
+            updateUndoBtn();
+            showChampion(winner, loser);
+          } else {
+            currentRoundSongs = nextRoundWinners.slice();
+            nextRoundWinners = [];
+            matchIndex = 0;
+            isTransitioning = false;
+            updateUndoBtn();
+            renderCurrentMatch();
+          }
+        }, 240);
+      }
+
+      function undoLastPick() {
+        if (isTransitioning || isFinished || undoStack.length === 0) return;
+        const snap = undoStack.pop();
+        isPlayInRound = snap.isPlayInRound;
+        currentRoundSongs = snap.currentRoundSongs;
+        pendingByeSongs = snap.pendingByeSongs;
+        nextRoundWinners = snap.nextRoundWinners;
+        matchIndex = snap.matchIndex;
+        completedMatches = snap.completedMatches;
+        matchHistory = matchHistory.slice(0, snap.matchHistoryLen);
+
+        updateUndoBtn();
+        renderCurrentMatch();
+        window.lsfToast('↩ 已回到上一場對決');
+      }
+
+      function launchConfetti() {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const canvas = document.getElementById('confettiCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        canvas.style.display = 'block';
+
+        const colors = ['#d9341a', '#5aa9d6', '#f8f4ee', '#f2b705', '#181411'];
+        const particles = Array.from({ length: 80 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 6 + Math.random() * 7,
+          h: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.8 + Math.random() * 4,
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        const start = performance.now();
+        function frame(now) {
+          const elapsed = now - start;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          particles.forEach(p => {
+            p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = Math.max(0, 1 - elapsed / 2400);
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          if (elapsed < 2400) requestAnimationFrame(frame);
+          else canvas.style.display = 'none';
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function showChampion(champion, runnerUp) {
+        lastChampion = champion;
+        lastRunnerUp = runnerUp;
+
+        document.getElementById('battleSection').style.display = 'none';
+        document.getElementById('byeInfoStrip').style.display = 'none';
+        document.getElementById('championSection').style.display = 'block';
+
+        document.getElementById('roundLabel').textContent = '🏆 冠軍誕生';
+        document.getElementById('matchCounter').textContent = '賽程完成';
+        document.getElementById('progressPercentText').textContent = `總進度 ${totalMatches} / ${totalMatches} 場（100%）`;
+        document.getElementById('wcProgressFill').style.width = '100%';
+        document.getElementById('championModeTag').textContent =
+          tournamentMode === 'titles' ? '主打歌對決冠軍' : `${tournamentCount} 首對決冠軍`;
+
+        document.getElementById('championCoverSlot').innerHTML = `<img src="${champion.cover}" alt="${esc(champion.title)}">`;
+        document.getElementById('championTitle').textContent = champion.title;
+        document.getElementById('championAlbum').textContent = `收錄於《${champion.album}》（${champion.year}）`;
+        document.getElementById('championDesc').textContent = champion.desc;
+        document.getElementById('runnerUpTitle').textContent = `${runnerUp.title}（${runnerUp.album}）`;
+
+        document.getElementById('favSongInput').value = champion.title;
+        document.getElementById('errFavSong').style.display = 'none';
+
+        const logBox = document.getElementById('championLogContainer');
+        const championPath = matchHistory.filter(m => m.winnerId === champion.id);
+        let logHtml = '';
+        if (byeSeedIds.has(champion.id)) {
+          logHtml += `<div class="bracket-log-row"><span style="color: var(--accent-secondary); font-weight:700;">資格賽</span><span><strong>${esc(champion.title)}</strong> 種子輪空晉級</span></div>`;
+        }
+        logHtml += championPath.map(m => `
+          <div class="bracket-log-row">
+            <span style="color: var(--accent-primary); font-weight:700;">${esc(m.round)}</span>
+            <span><strong>${esc(m.winner)}</strong> 擊敗 <span style="color: var(--text-muted);">${esc(m.loser)}</span></span>
+          </div>
+        `).join('');
+        logBox.innerHTML = logHtml;
+
+        // 計算本次音樂基因時代偏好 Top 3
+        const albumWins = {};
+        matchHistory.forEach(m => {
+          const alb = m.winnerAlbum || 'OTHER';
+          albumWins[alb] = (albumWins[alb] || 0) + 1;
+        });
+        const totalWins = matchHistory.length || 1;
+        const topEras = Object.entries(albumWins).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        window._lsfTopEras = topEras.map(([alb, cnt]) => ({ album: alb, pct: Math.round((cnt / totalWins) * 100) }));
+
+        document.getElementById('eraDnaList').innerHTML = window._lsfTopEras.map(item => `
+          <div class="era-dna-row">
+            <span class="text-truncate fw-bold">${esc(item.album)}</span>
+            <div class="era-dna-track"><div class="era-dna-fill" style="width:${item.pct}%;"></div></div>
+            <span class="font-mono-meta text-end">${item.pct}%</span>
+          </div>
+        `).join('');
+
+        recordChampionStat(champion.title);
+        renderChampionStats();
+        launchConfetti();
+      }
+
+      // 下載 1080x1350 專屬冠軍海報 PNG
+      function downloadChampionPoster() {
+        if (!lastChampion) return;
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1350;
+        const ctx = canvas.getContext('2d');
+
+        // 深邃質感漸層背景
+        const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+        grad.addColorStop(0, '#141923');
+        grad.addColorStop(1, '#0a0d12');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        // 頂部 FEARLESS BLUE 細飾條
+        ctx.fillStyle = '#7BA6DE';
+        ctx.fillRect(72, 64, 936, 6);
+
+        ctx.fillStyle = '#7BA6DE';
+        ctx.font = 'bold 28px "Space Mono", monospace';
+        ctx.fillText('LE SSERAFIM · SONG WORLD CUP CHAMPION', 72, 122);
+
+        const drawRest = function (img) {
+          // 封面框
+          const coverX = 240, coverY = 175, coverS = 600;
+          ctx.fillStyle = '#1e2734';
+          ctx.fillRect(coverX - 8, coverY - 8, coverS + 16, coverS + 16);
+          if (img) {
+            ctx.drawImage(img, coverX, coverY, coverS, coverS);
+          }
+
+          // 歌名與專輯資訊
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#d9341a';
+          ctx.font = 'bold 28px "Noto Sans TC", sans-serif';
+          ctx.fillText('🏆 MY ULTIMATE TRACK', 540, 850);
+
+          ctx.fillStyle = '#ffffff';
+          const titleText = lastChampion.title;
+          ctx.font = titleText.length > 22 ? 'bold 46px "Noto Sans TC", sans-serif' : 'bold 64px "Noto Sans TC", sans-serif';
+          ctx.fillText(titleText.slice(0, 34), 540, 926);
+
+          ctx.fillStyle = '#98b0c2';
+          ctx.font = 'bold 30px "Noto Sans TC", sans-serif';
+          ctx.fillText(`《${lastChampion.album}》 · ${lastChampion.year}`, 540, 982);
+
+          // 亞軍與音樂基因
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.fillRect(100, 1030, 880, 180);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+          ctx.fillText('決賽亞軍：' + lastRunnerUp.title, 138, 1086);
+
+          const erasText = (window._lsfTopEras || []).map(e => `${e.album} ${e.pct}%`).join('  /  ');
+          ctx.fillStyle = '#7BA6DE';
+          ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+          ctx.fillText('最愛時代：' + (erasText || lastChampion.album), 138, 1144);
+
+          const d = new Date();
+          const stamp = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+          ctx.fillStyle = '#64748b';
+          ctx.font = '22px "Space Mono", monospace';
+          ctx.fillText(`FEARNOT TAIWAN ARCHIVE  ·  ${stamp}`, 138, 1280);
+
+          try {
+            const link = document.createElement('a');
+            link.download = 'LSF_WorldCup_' + lastChampion.title.replace(/[^a-zA-Z0-9_-]/g, '_') + '.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            window.lsfToast('🖼️ 已下載你的專屬冠軍海報 (.png)！');
+          } catch (e) {
+            window.lsfToast('請透過本機網址（http://）開啟以匯出 PNG 圖片');
+          }
+        };
+
+        const coverImg = new Image();
+        coverImg.onload = function () { drawRest(coverImg); };
+        coverImg.onerror = function () { drawRest(null); };
+        coverImg.src = lastChampion.cover;
+      }
+
+      document.getElementById('downloadPosterBtn').addEventListener('click', downloadChampionPoster);
+
+      document.getElementById('cardLeft').addEventListener('click', () => chooseWinner('left'));
+      document.getElementById('cardRight').addEventListener('click', () => chooseWinner('right'));
+      document.getElementById('cardLeft').addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chooseWinner('left'); }
+      });
+      document.getElementById('cardRight').addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chooseWinner('right'); }
+      });
+      document.getElementById('undoBtn').addEventListener('click', undoLastPick);
+      document.getElementById('restartBtn').addEventListener('click', () => startTournament(tournamentMode));
+      document.getElementById('playAgainBtn').addEventListener('click', () => startTournament(tournamentMode));
+
+      document.getElementById('copyResultBtn').addEventListener('click', function () {
+        if (!lastChampion) return;
+        const txt = `🏆 我的 LE SSERAFIM 歌曲世界盃冠軍：《${lastChampion.title}》（${lastChampion.album}）｜亞軍：《${lastRunnerUp.title}》 #LE_SSERAFIM #FEARNOT`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => window.lsfToast('📋 已複製戰報至剪貼簿！'));
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) || isFinished) return;
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') chooseWinner('left');
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') chooseWinner('right');
+        if (e.key === 'z' || e.key === 'Z') undoLastPick();
+      });
+
+      function getChampionStats() {
+        try { return JSON.parse(localStorage.getItem('lsf_wc_stats') || '{}'); } catch (e) { return {}; }
+      }
+
+      function recordChampionStat(title) {
+        const stats = getChampionStats();
+        stats[title] = (stats[title] || 0) + 1;
+        try { localStorage.setItem('lsf_wc_stats', JSON.stringify(stats)); } catch (e) {}
+      }
+
+      function renderChampionStats() {
+        const container = document.getElementById('championStatsList');
+        const entries = Object.entries(getChampionStats()).sort((a, b) => b[1] - a[1]);
+        if (entries.length === 0) {
+          container.innerHTML = '<div class="small" style="color: var(--text-muted);">完成一次世界盃對決後，這裡會累積你的奪冠榜！</div>';
+          return;
+        }
+        container.innerHTML = entries.slice(0, 5).map((item, idx) => `
+          <div class="rank-row">
+            <div><span class="font-mono-meta fw-bold me-2" style="color: var(--accent-primary);">#0${idx + 1}</span><strong>${esc(item[0])}</strong></div>
+            <span class="small fw-bold">${item[1]} 次奪冠</span>
+          </div>
+        `).join('');
+      }
+
+      const clearStatsBtn = document.getElementById('clearStatsBtn');
+      clearStatsBtn.addEventListener('click', function () {
+        if (!confirmClearStats) {
+          confirmClearStats = true;
+          clearStatsBtn.textContent = '再點一次確認清除';
+          setTimeout(() => { confirmClearStats = false; clearStatsBtn.textContent = '清除紀錄'; }, 3500);
+          return;
+        }
+        confirmClearStats = false;
+        clearStatsBtn.textContent = '清除紀錄';
+        try { localStorage.removeItem('lsf_wc_stats'); } catch (e) {}
+        renderChampionStats();
+        window.lsfToast('已清除奪冠統計紀錄');
+      });
+
+      const defaultMessages = [
+        {
+          id: 'def-1',
+          nickname: '桃園小恐龍',
+          bias: '金采源 KIM CHAEWON',
+          song: 'ANTIFRAGILE',
+          message: '每次聽到副歌拉丁節拍都會忍不住跟著跳，現場刀群舞的氣場真的太無敵！',
+          concertReady: true,
+          date: '2026/11/16',
+          isUser: false
+        },
+        {
+          id: 'def-2',
+          nickname: '台北綻放中',
+          bias: '許允眞 HUH YUNJIN',
+          song: 'Fire in the belly',
+          message: '林口專場安可全場一起喊「成為我的夥伴吧」的瞬間到現在還起雞皮疙瘩！',
+          concertReady: true,
+          date: '2026/11/18',
+          isUser: false
+        }
+      ];
+
+      function loadWallMessages() {
+        try {
+          const raw = localStorage.getItem('lsf_fearnot_wall');
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return defaultMessages.slice();
+      }
+
+      function saveWallMessages(list) {
+        try { localStorage.setItem('lsf_fearnot_wall', JSON.stringify(list)); } catch (e) {}
+      }
+
+      function renderMessageWall() {
+        const allList = loadWallMessages();
+        const filtered = wallBiasFilter === 'ALL'
+          ? allList
+          : allList.filter(item => String(item.bias).includes(wallBiasFilter));
+
+        const container = document.getElementById('messageWallList');
+        document.getElementById('wallCountLabel').textContent =
+          wallBiasFilter === 'ALL' ? `共 ${allList.length} 則` : `顯示 ${filtered.length} / ${allList.length} 則`;
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="p-4 text-center rounded border small" style="border-color:var(--border-soft) !important; color:var(--text-muted);">目前尚未有此本命的留言，快到左側留下第一則吧！</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(item => `
+          <article class="wall-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div class="fw-bold">
+                ${esc(item.nickname)}
+                ${item.concertReady ? '<span class="ms-1 small" style="color: var(--accent-primary);">★ 搶票預備軍</span>' : ''}
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="small" style="color: var(--text-muted); font-size:0.75rem;">${esc(item.date)}</span>
+                ${item.isUser ? `<button type="button" class="wall-del-btn" data-del-id="${esc(item.id)}">刪除 ✕</button>` : ''}
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <span class="wall-tag">本命：${esc(item.bias)}</span>
+              <span class="wall-tag" style="color: var(--accent-primary);">🎵 ${esc(item.song)}</span>
+            </div>
+            <p class="small mb-0">${esc(item.message)}</p>
+          </article>
+        `).join('');
+      }
+
+      document.getElementById('wallFilterBar').addEventListener('click', function (e) {
+        const btn = e.target.closest('.wall-filter-btn');
+        if (!btn) return;
+        wallBiasFilter = btn.dataset.bias;
+        document.querySelectorAll('#wallFilterBar .wall-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderMessageWall();
+      });
+
+      document.getElementById('messageWallList').addEventListener('click', function (e) {
+        const btn = e.target.closest('.wall-del-btn');
+        if (!btn) return;
+        saveWallMessages(loadWallMessages().filter(item => item.id !== btn.dataset.delId));
+        renderMessageWall();
+        window.lsfToast('已刪除該則留言');
+      });
+
+      const msgInput = document.getElementById('fanMessage');
+      msgInput.addEventListener('input', function () {
+        document.getElementById('msgCharCount').textContent = `${this.value.length} / 140`;
+      });
+
+      const biasParam = new URLSearchParams(window.location.search).get('bias');
+      if (biasParam) {
+        const sel = document.getElementById('fanBias');
+        Array.from(sel.options).forEach(opt => { if (opt.value === biasParam) sel.value = opt.value; });
+      }
+
+      document.getElementById('fearnotForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const nickname = document.getElementById('fanNickname').value.trim();
+        const bias = document.getElementById('fanBias').value;
+        const favSong = document.getElementById('favSongInput').value.trim();
+        const message = msgInput.value.trim();
+        const concertReady = document.getElementById('concertReadyCheck').checked;
+
+        let ok = true;
+        document.getElementById('errNickname').style.display = nickname.length < 2 ? (ok = false, 'block') : 'none';
+        document.getElementById('errFavSong').style.display = favSong.length < 1 ? (ok = false, 'block') : 'none';
+        document.getElementById('errMessage').style.display = message.length < 6 ? (ok = false, 'block') : 'none';
+        if (!ok) return;
+
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
+        const list = loadWallMessages();
+        list.unshift({ id: 'u-' + Date.now(), nickname, bias, song: favSong, message, concertReady, date: dateStr, isUser: true });
+        saveWallMessages(list);
+
+        wallBiasFilter = 'ALL';
+        document.querySelectorAll('#wallFilterBar .wall-filter-btn').forEach(b => b.classList.toggle('active', b.dataset.bias === 'ALL'));
+        renderMessageWall();
+
+        const banner = document.getElementById('formSuccessBanner');
+        banner.textContent = `✔ 已收到 ${nickname} 的應援宣言！《${favSong}》已登上留言牆。`;
+        banner.style.display = 'block';
+        window.lsfToast('🎉 應援宣言已刊登！');
+
+        this.reset();
+        document.getElementById('msgCharCount').textContent = '0 / 140';
+      });
+
+      startTournament(String(worldCupSongs.length));
+      renderChampionStats();
+      renderMessageWall();
+    })();
+  </script>
+</body>
+</html>
